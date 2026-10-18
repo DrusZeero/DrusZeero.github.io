@@ -1,4 +1,4 @@
-# Biomedical Engineer
+# Computer engineering
 
 ### Education
 
