@@ -1,0 +1,51 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+import { ABOUT, SITE } from "@consts";
+---
+
+<PageLayout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10">
+      <div class="animate text-2xl font-semibold text-black dark:text-white">About me</div>
+      <!-- TODO(Pedro): add a photo at public/images/pedro.jpg and uncomment the line below. -->
+      <!-- <img src="/images/pedro.jpg" alt="Pedro Bandeira" class="animate w-32 h-32 rounded-full object-cover" /> -->
+      <article class="animate space-y-4">
+        <p>
+          I'm Pedro Bandeira, a biomedical engineer from FEUP (University of Porto) working as an
+          AI engineer. I like the whole cycle of a vision system: understanding the process on the
+          floor, collecting and annotating data, training the model, writing the decision logic and
+          shipping it to run on real hardware.
+        </p>
+        <p>
+          Today I work on AI for additive manufacturing at BBE Engineering. Before that I built
+          automated inspection systems for production lines at MCTech in Manaus. My master's
+          dissertation uses monocular 3D pose estimation to assess ergonomics (RULA) and detect early
+          fatigue in industrial operators, right where my two fields meet.
+        </p>
+      </article>
+
+      <section class="animate space-y-4">
+        <h5 class="font-semibold text-black dark:text-white">What I focus on</h5>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Industrial AI:</strong> computer vision for inspection, processes and manufacturing, including additive manufacturing.</li>
+          <li><strong>Biomedical AI:</strong> medical imaging, human pose and biomechanics, and biomedical signals such as ECG, EMG and EEG.</li>
+          <li><strong>AI agents:</strong> multi-agent pipelines and autonomous loops that generate data, train and evaluate models.</li>
+        </ul>
+      </section>
+
+      <section class="animate space-y-4">
+        <h5 class="font-semibold text-black dark:text-white">Tools I use</h5>
+        <p>
+          Python, PyTorch, Ultralytics YOLO, RT-DETR, OpenCV, MediaPipe, ViTPose, MotionBERT,
+          Roboflow, CVAT, ONNX, Docker, MATLAB.
+        </p>
+      </section>
+
+      <p class="animate">
+        <Link href="/cv">See my CV</Link> / <Link href={SITE.CV_PATH} external>download PDF</Link>
+      </p>
+    </div>
+  </Container>
+</PageLayout>

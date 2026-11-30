@@ -1,0 +1,39 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import BackToPrev from "@components/BackToPrev.astro";
+import { CATEGORIES } from "@consts";
+import { getProjects, categoryOf } from "@lib/projects";
+import type { Category } from "@types";
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { category: c.SLUG }, props: { category: c } }));
+}
+
+const { category } = Astro.props as { category: Category };
+const projects = (await getProjects()).filter((p) => categoryOf(p).SLUG === category.SLUG);
+---
+
+<PageLayout title={category.TITLE} description={category.DESCRIPTION}>
+  <Container>
+    <div class="animate">
+      <BackToPrev href="/projects">All projects</BackToPrev>
+    </div>
+    <div class="space-y-10 mt-10">
+      <div class="animate space-y-2">
+        <div class="text-2xl font-semibold text-black dark:text-white">{category.TITLE}</div>
+        <p>{category.DESCRIPTION}</p>
+      </div>
+      {projects.length ? (
+        <ul class="animate flex flex-col gap-4">
+          {projects.map((p) => (
+            <li><ArrowCard entry={p} /></li>
+          ))}
+        </ul>
+      ) : (
+        <p class="animate opacity-75">Projects in this section are on the way.</p>
+      )}
+    </div>
+  </Container>
+</PageLayout>

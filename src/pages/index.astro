@@ -1,0 +1,146 @@
+---
+import { getCollection } from "astro:content";
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import Link from "@components/Link.astro";
+import { dateRange } from "@lib/utils";
+import { getProjects, categoryOf } from "@lib/projects";
+import { SITE, HOME, SOCIALS, CATEGORIES } from "@consts";
+
+const all = await getProjects();
+const featured = [
+  ...all.filter((p) => p.data.featured),
+  ...all.filter((p) => !p.data.featured),
+].slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
+
+const allwork = (await getCollection("work"))
+  .sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf())
+  .slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
+
+const work = await Promise.all(
+  allwork.map(async (item) => {
+    const { Content } = await item.render();
+    return { ...item, Content };
+  })
+);
+
+const socials = SOCIALS.filter((s) => s.HREF);
+---
+
+<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+  <Container>
+    <h4 class="animate font-semibold text-black dark:text-white">
+      Hi, I'm Pedro.
+    </h4>
+    <div class="space-y-16">
+      <section>
+        <article class="space-y-4">
+          <p class="animate">
+            I'm an AI engineer and biomedical engineer. I build computer vision systems that
+            run in the real world: automated inspection on production lines, additive
+            manufacturing, and 3D human pose for ergonomics and fatigue.
+          </p>
+          <p class="animate">
+            My work sits between two fields, <Link href="/computer-vision">industrial AI</Link> and
+            <Link href="/biomedical">biomedical AI</Link>, and I increasingly build the
+            <Link href="/agents">agent systems</Link> that generate data, train and evaluate the models.
+          </p>
+          <p class="animate">
+            <Link href="/about">More about me</Link> / <Link href={SITE.CV_PATH} external>download CV (PDF)</Link>
+          </p>
+        </article>
+      </section>
+
+      <section class="animate space-y-6">
+        <div class="flex flex-wrap gap-y-2 items-center justify-between">
+          <h5 class="font-semibold text-black dark:text-white">
+            Selected projects
+          </h5>
+          <Link href="/projects">
+            See all projects
+          </Link>
+        </div>
+        <ul class="flex flex-col gap-4">
+          {featured.map((project) => (
+            <li>
+              <ArrowCard entry={project} label={categoryOf(project).NAV} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="animate space-y-6">
+        <h5 class="font-semibold text-black dark:text-white">
+          Browse by area
+        </h5>
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {CATEGORIES.map((c) => (
+            <li>
+              <a href={`/${c.SLUG}`} class="block h-full py-3 px-4 rounded-lg border border-black/15 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-300 ease-in-out">
+                <div class="font-semibold text-black dark:text-white">{c.TITLE}</div>
+                <div class="text-sm">{c.DESCRIPTION}</div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="animate space-y-6">
+        <div class="flex flex-wrap gap-y-2 items-center justify-between">
+          <h5 class="font-semibold text-black dark:text-white">
+            Work experience
+          </h5>
+          <Link href="/cv">
+            Full CV
+          </Link>
+        </div>
+        <ul class="flex flex-col space-y-4">
+          {work.map((entry) => (
+            <li>
+              <div class="text-sm opacity-75">
+                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
+              </div>
+              <div class="font-semibold text-black dark:text-white">
+                {entry.data.company}
+              </div>
+              <div class="text-sm opacity-75">
+                {entry.data.role}{entry.data.location && ` · ${entry.data.location}`}
+              </div>
+              <article>
+                <entry.Content />
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="animate space-y-4">
+        <h5 class="font-semibold text-black dark:text-white">
+          Get in touch
+        </h5>
+        <article>
+          <p>
+            Open to conversations about computer vision, biomedical AI and agent systems,
+            including remote roles.
+          </p>
+        </article>
+        <ul class="flex flex-wrap gap-2">
+          {socials.map((s, i) => (
+            <li class="flex gap-x-2 text-nowrap">
+              {i > 0 && "/"}
+              <Link href={s.HREF} external aria-label={`${SITE.NAME} on ${s.NAME}`}>
+                {s.NAME}
+              </Link>
+            </li>
+          ))}
+          {SITE.EMAIL && (
+            <li class="line-clamp-1">
+              / <Link href={`mailto:${SITE.EMAIL}`} aria-label={`Email ${SITE.NAME}`}>{SITE.EMAIL}</Link>
+            </li>
+          )}
+        </ul>
+      </section>
+    </div>
+  </Container>
+</PageLayout>

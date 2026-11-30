@@ -1,0 +1,39 @@
+---
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+import { SITE, CATEGORIES } from "@consts";
+
+const links = [
+  { href: "/projects", label: "projects" },
+  { href: "/about", label: "about" },
+  { href: "/cv", label: "cv" },
+];
+---
+
+<header>
+  <Container>
+    <div class="flex flex-wrap gap-y-2 gap-x-6 justify-between">
+      <Link href="/" underline={false}>
+        <div class="font-semibold">
+          {SITE.NAME}
+        </div>
+      </Link>
+      <nav class="flex flex-wrap gap-1">
+        {links.map((l, i) => (
+          <>
+            {i > 0 && <span>/</span>}
+            <Link href={l.href}>{l.label}</Link>
+          </>
+        ))}
+      </nav>
+    </div>
+    <nav aria-label="Project sections" class="mt-2 flex flex-wrap gap-x-1 text-sm opacity-75">
+      {CATEGORIES.map((c, i) => (
+        <>
+          {i > 0 && <span>·</span>}
+          <Link href={`/${c.SLUG}`}>{c.NAV}</Link>
+        </>
+      ))}
+    </nav>
+  </Container>
+</header>
