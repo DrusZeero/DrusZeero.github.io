@@ -10,7 +10,7 @@ documents:
   - { label: "Final presentation", href: "/docs/lung-nodule-ct/lung-nodule-ct-slides.pdf", note: "PDF, 20 slides" }
 ---
 
-*University project (Bioengineering BSc, FEUP), team of four. Written in MATLAB.*
+*University project (Bioengineering BSc, FEUP), team of four. Written in MATLAB.* I am now rebuilding it with deep learning: [Lung nodule segmentation with U-Net](/projects/biomedical/lung-nodule-segmentation-unet).
 
 ## Problem
 
