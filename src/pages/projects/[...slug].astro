@@ -21,7 +21,7 @@ const links = [
   ["Source code", d.repoURL],
   ["Paper", d.paperURL],
 ].filter(([, href]) => href) as [string, string][];
-const date = String(d.date.getFullYear());
+const date = d.period ?? String(d.date.getFullYear());
 ---
 
 <PageLayout title={d.title} description={d.description}>

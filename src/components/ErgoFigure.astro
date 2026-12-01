@@ -1,0 +1,113 @@
+---
+// Dissertation illustration: a seated operator at a workbench, seen from the side by one camera.
+// The joint angles RULA needs are drawn as annotations, and a small chart shows the
+// frame-by-frame score that the fatigue risk index is built from.
+// The angles are illustrative (the same ones used in the proposal), not results.
+type P = [number, number];
+const rad = (deg: number) => (deg * Math.PI) / 180;
+const at = (o: P, deg: number, len: number): P => [o[0] + len * Math.cos(rad(deg)), o[1] + len * Math.sin(rad(deg))];
+const f = (n: number) => n.toFixed(1);
+
+// Screen angles in degrees, y pointing down (0 = right, 90 = down, -90 = up).
+const TRUNK = 17, NECK = 20, UPPER = 40, LOWER = 82;
+const hip: P = [150, 300];
+const trunkDir = -90 + TRUNK;                 // hip -> shoulder
+const shoulder = at(hip, trunkDir, 140);
+const neckDir = trunkDir + NECK;              // shoulder -> head
+const ear = at(shoulder, neckDir, 52);
+const head = at(shoulder, neckDir, 74);
+const downTrunk = trunkDir + 180;             // shoulder -> hip
+const upperDir = downTrunk - UPPER;           // forward flexion of the upper arm
+const elbow = at(shoulder, upperDir, 82);
+const lowerDir = upperDir - LOWER;
+const wrist = at(elbow, lowerDir, 74);
+const hand = at(wrist, lowerDir + 8, 18);
+const knee: P = [238, 306];
+const ankle: P = [232, 392];
+
+function arc(c: P, a1: number, a2: number, r: number) {
+  const [x1, y1] = at(c, a1, r);
+  const [x2, y2] = at(c, a2, r);
+  const sweep = a2 > a1 ? 1 : 0;
+  return `M${f(c[0])} ${f(c[1])} L${f(x1)} ${f(y1)} A${r} ${r} 0 0 ${sweep} ${f(x2)} ${f(y2)} Z`;
+}
+function arcLine(c: P, a1: number, a2: number, r: number) {
+  const [x1, y1] = at(c, a1, r);
+  const [x2, y2] = at(c, a2, r);
+  return `M${f(x1)} ${f(y1)} A${r} ${r} 0 0 ${a2 > a1 ? 1 : 0} ${f(x2)} ${f(y2)}`;
+}
+const angles = [
+  { c: hip, a1: -90, a2: trunkDir, r: 46, label: `trunk ${TRUNK}°`, lx: 64, ly: 236 },
+  { c: shoulder, a1: trunkDir, a2: neckDir, r: 34, label: `neck ${NECK}°`, lx: 96, ly: 120 },
+  { c: shoulder, a1: downTrunk, a2: upperDir, r: 40, label: `upper arm ${UPPER}°`, lx: 228, ly: 182 },
+  { c: elbow, a1: upperDir, a2: lowerDir, r: 26, label: `lower arm ${LOWER}°`, lx: 212, ly: 288 },
+];
+const refs: [P, P][] = [
+  [hip, at(hip, -90, 120)],
+  [shoulder, at(shoulder, trunkDir, 62)],
+  [elbow, at(elbow, upperDir, 44)],
+];
+const bones: [P, P][] = [[hip, shoulder], [shoulder, ear], [shoulder, elbow], [elbow, wrist], [wrist, hand], [hip, knee], [knee, ankle]];
+const joints = [ear, shoulder, elbow, wrist, hip, knee, ankle];
+
+// Illustrative score trace over a shift (1-7), with the >= 5 band the index counts.
+const trace = [3, 3, 4, 3, 4, 4, 5, 4, 4, 5, 5, 4, 5, 6, 5, 5, 6, 5, 6, 6];
+const cx0 = 304, cw = 150, cy0 = 70, ch = 56;
+const px = (i: number) => cx0 + (i / (trace.length - 1)) * cw;
+const py = (s: number) => cy0 + ch - ((s - 1) / 6) * ch;
+const line = trace.map((s, i) => `${i ? "L" : "M"}${f(px(i))} ${f(py(s))}`).join(" ");
+---
+
+<svg class="ergo" viewBox="0 0 480 440" role="img" aria-label="Illustration: an operator seated at a workbench, with the trunk, neck, upper arm and lower arm angles measured from one camera, and a chart of the ergonomic score over the shift">
+  <defs>
+    <radialGradient id="ergoGlow" cx=".35" cy=".5" r=".6">
+      <stop offset="0" stop-color="#dfe5ff" /><stop offset="1" stop-color="#eef1ff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <ellipse cx="180" cy="250" rx="170" ry="190" fill="url(#ergoGlow)" />
+
+  <!-- workbench, part and stool -->
+  <rect x="300" y="244" width="166" height="10" rx="3" fill="#c9d1f5" />
+  <line x1="316" y1="254" x2="316" y2="404" stroke="#c9d1f5" stroke-width="6" />
+  <line x1="450" y1="254" x2="450" y2="404" stroke="#c9d1f5" stroke-width="6" />
+  <rect x="318" y="226" width="34" height="18" rx="3" fill="#aab6ee" />
+  <rect x="112" y="304" width="84" height="9" rx="3" fill="#c9d1f5" />
+  <line x1="154" y1="313" x2="154" y2="396" stroke="#c9d1f5" stroke-width="6" />
+  <line x1="124" y1="404" x2="184" y2="404" stroke="#c9d1f5" stroke-width="6" stroke-linecap="round" />
+  <line x1="20" y1="408" x2="470" y2="408" stroke="#dfe4ff" stroke-width="2" />
+
+  <!-- reference lines and angle arcs -->
+  {refs.map(([a, b]) => <line x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} stroke="#8a97c9" stroke-width="1.5" stroke-dasharray="4 5" />)}
+  {angles.map((g) => <path d={arc(g.c, g.a1, g.a2, g.r)} fill="#ff5a36" opacity=".14" />)}
+  {angles.map((g) => <path d={arcLine(g.c, g.a1, g.a2, g.r)} fill="none" stroke="#ff5a36" stroke-width="2" />)}
+
+  <!-- skeleton -->
+  <circle cx={f(head[0])} cy={f(head[1])} r="22" fill="none" class="pose-bone" stroke-width="2.5" opacity=".5" />
+  {bones.map(([a, b]) => <line x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} class="pose-bone" />)}
+  {joints.map((j) => <circle cx={f(j[0])} cy={f(j[1])} r="6" class="pose-joint" />)}
+
+  <!-- angle labels -->
+  {angles.map((g) => (
+    <g>
+      <rect x={g.lx - 4} y={g.ly - 14} width={g.label.length * 7.6 + 8} height="20" rx="4" fill="#fff" stroke="#ffd3c7" />
+      <text x={g.lx} y={g.ly} class="ergo-label">{g.label}</text>
+    </g>
+  ))}
+
+  <!-- detection box -->
+  <rect x="40" y="36" width="240" height="364" rx="4" class="pose-box" />
+  <rect x="40" y="10" width="134" height="26" rx="4" class="pose-tag" />
+  <text x="49" y="28" class="pose-tag-text">operator 0.97</text>
+
+  <!-- score over the shift -->
+  <g class="ergo-chart">
+    <rect x={cx0 - 14} y={cy0 - 40} width={cw + 28} height={ch + 66} rx="10" fill="#fff" stroke="#dfe4ff" />
+    <text x={cx0} y={cy0 - 20} class="ergo-chart-title">RULA score · shift</text>
+    <rect x={cx0} y={py(7)} width={cw} height={py(5) - py(7)} fill="#ff5a36" opacity=".1" />
+    <line x1={cx0} y1={py(5)} x2={cx0 + cw} y2={py(5)} stroke="#ff5a36" stroke-width="1" stroke-dasharray="3 4" />
+    <text x={cx0 + 2} y={py(5) - 5} class="ergo-chart-note">score ≥ 5</text>
+    <path d={line} fill="none" stroke="#2f4bff" stroke-width="2.2" stroke-linejoin="round" />
+    <circle cx={f(px(trace.length - 1))} cy={f(py(trace[trace.length - 1]))} r="4" fill="#fff" stroke="#2f4bff" stroke-width="2" />
+    <text x={cx0} y={cy0 + ch + 18} class="ergo-chart-note">illustrative data</text>
+  </g>
+</svg>

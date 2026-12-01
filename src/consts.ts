@@ -139,8 +139,45 @@ export const TIMELINE = [
   { WHEN: "2024", TITLE: "MSc Biomedical Engineering", PLACE: "FEUP · University of Porto", TEXT: "Specialising in computer vision for health and industry." },
   { WHEN: "Jul 2025", TITLE: "Computer Vision Engineer", PLACE: "MCTech Consultoria · Manaus, Brazil", TEXT: "End-to-end vision systems for automated inspection and production KPIs, deployed at the edge with ONNX." },
   { WHEN: "Oct 2026", TITLE: "AI Engineer", PLACE: "BBE Engineering · Marinha Grande, Portugal", TEXT: "AI for additive manufacturing (SLA/SLS) in the BBE.AI project." },
-  { WHEN: "In progress", TITLE: "MSc dissertation", PLACE: "FEUP", TEXT: "Computer vision for ergonomic assessment (RULA/OCRA) and early fatigue detection in industrial operators, with 2D pose and 3D lifting." },
+  { WHEN: "Feb – Jul 2027", TITLE: "MSc dissertation", PLACE: "FEUP · University of Porto", TEXT: "Ergonomic assessment and fatigue risk of industrial operators from one camera: monocular 3D pose, an adapted RULA and a fatigue risk index." },
 ];
+
+// Home page spotlight for the MSc dissertation. The full write-up is the case study at SLUG.
+// Milestone dates come from the approved work plan; a milestone shows as done once its date
+// has passed at build time, so the bar moves forward with every deploy.
+export const DISSERTATION = {
+  SLUG: "biomedical/msc-dissertation-ergonomics",
+  EYEBROW: "MSc dissertation · FEUP",
+  PERIOD: "Feb – Jul 2027",
+  TITLE: ["Ergonomics from", "one camera"],
+  SUBTITLE: "Intelligent computer vision-based system for ergonomic assessment and early fatigue detection in industrial operators.",
+  SUMMARY:
+    "Ergonomic risk is still scored by an expert watching a few postures, or by sensors strapped to the worker. I am building a system that does it continuously from one ordinary camera: 3D pose in every frame, an adapted RULA score, and indicators of accumulated exposure that help decide where to act, when to rotate tasks and when to schedule breaks.",
+  STEPS: [
+    { TITLE: "Record", TEXT: "one low-cost RGB camera, nothing worn" },
+    { TITLE: "3D pose", TEXT: "body keypoints in every frame" },
+    { TITLE: "Joint angles", TEXT: "upper arm, lower arm, wrist, neck, trunk" },
+    { TITLE: "Adapted RULA", TEXT: "risk score and action level per frame" },
+    { TITLE: "Indicators", TEXT: "ergonomic KPIs and a fatigue risk index" },
+  ],
+  FACTS: [
+    { VALUE: "4", LABEL: "monocular 3D pose models in the benchmark" },
+    { VALUE: "1", LABEL: "camera per workstation" },
+    { VALUE: "0", LABEL: "sensors on the operator" },
+  ],
+  START: "2026-11-01",
+  MILESTONES: [
+    { DATE: "2027-01-25", LABEL: "Proposal approved" },
+    { DATE: "2027-03-05", LABEL: "System design" },
+    { DATE: "2027-03-12", LABEL: "Ethics approval" },
+    { DATE: "2027-04-16", LABEL: "Pose model selected" },
+    { DATE: "2027-04-30", LABEL: "End-to-end prototype" },
+    { DATE: "2027-05-21", LABEL: "Fatigue risk index" },
+    { DATE: "2027-06-04", LABEL: "Industrial validation" },
+    { DATE: "2027-06-25", LABEL: "Complete draft" },
+    { DATE: "2027-07-30", LABEL: "Submitted" },
+  ],
+};
 
 export const COMPETENCIES = [
   { TITLE: "Industrial vision", ICON: "scan", TEXT: "Inspection and process monitoring that survives real lighting, real parts and real cycle times." },

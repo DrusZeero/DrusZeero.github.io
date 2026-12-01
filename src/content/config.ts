@@ -21,6 +21,8 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    // Optional text shown instead of the year, e.g. "Feb – Jul 2027".
+    period: z.string().optional(),
     // ongoing = still being worked on; closed = finished.
     status: z.enum(["ongoing", "closed"]).default("closed"),
     featured: z.boolean().default(false),

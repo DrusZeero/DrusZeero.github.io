@@ -1,0 +1,61 @@
+---
+// Home page highlight for the MSc dissertation. Content lives in DISSERTATION (src/consts.ts).
+import Icon from "@components/Icon.astro";
+import ErgoFigure from "@components/ErgoFigure.astro";
+import { DISSERTATION as D } from "@consts";
+
+const now = new Date();
+const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const milestones = D.MILESTONES.map((m, i) => ({ ...m, code: `M${i}`, done: new Date(m.DATE) <= now }));
+const next = milestones.find((m) => !m.done);
+// Progress along the rail: share of milestones reached, plus a partial step towards the next one.
+const doneCount = milestones.filter((m) => m.done).length;
+const prevDate = new Date(doneCount ? milestones[doneCount - 1].DATE : D.START);
+const partial = next ? Math.max(0, Math.min(1, (now.valueOf() - prevDate.valueOf()) / (new Date(next.DATE).valueOf() - prevDate.valueOf()))) : 0;
+const progress = Math.min(100, ((doneCount - 1 + partial) / (milestones.length - 1)) * 100);
+const stage = doneCount === 0 ? "Now: writing the proposal" : doneCount === milestones.length ? "Submitted" : `Now: ${milestones[doneCount - 1].code} done`;
+---
+
+<section class="section spot-section" id="dissertation" aria-labelledby="spot-title">
+  <div class="wrap">
+    <div class="spot reveal">
+      <div class="spot-main">
+        <p class="eyebrow spot-eyebrow"><span class="live-dot" aria-hidden="true"></span>{D.EYEBROW} · {D.PERIOD}</p>
+        <h2 class="display spot-title" id="spot-title">{D.TITLE[0]} <span class="accent">{D.TITLE[1]}</span></h2>
+        <p class="spot-sub">{D.SUBTITLE}</p>
+        <p class="spot-text">{D.SUMMARY}</p>
+        <ol class="spot-steps">
+          {D.STEPS.map((s, i) => (
+            <li><span class="n">{String(i + 1).padStart(2, "0")}</span><b>{s.TITLE}</b><span>{s.TEXT}</span></li>
+          ))}
+        </ol>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={`/projects/${D.SLUG}`}>Read the project <Icon name="arrowRight" size={17} /></a>
+          <a class="btn btn-ghost" href="/contact">Talk to me about it</a>
+        </div>
+      </div>
+      <div class="spot-side">
+        <div class="spot-fig"><ErgoFigure /></div>
+        <div class="spot-facts">
+          {D.FACTS.map((f) => <div><b>{f.VALUE}</b><span>{f.LABEL}</span></div>)}
+        </div>
+      </div>
+
+      <div class="spot-plan">
+        <div class="spot-plan-head">
+          <span class="spot-plan-title">Work plan · 2027</span>
+          <span class="pill mark">{stage}{next && ` · next: ${next.code}, ${fmt(next.DATE)}`}</span>
+        </div>
+        <ol class="rail" style={`--p:${(Math.max(0, progress) / 100).toFixed(3)}`}>
+          {milestones.map((m) => (
+            <li class:list={["ms", { done: m.done, next: m === next }]}>
+              <span class="ms-dot" aria-hidden="true">{m.done && <Icon name="check" size={11} />}</span>
+              <span class="ms-code">{m.code} · {fmt(m.DATE)}</span>
+              <span class="ms-label">{m.LABEL}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

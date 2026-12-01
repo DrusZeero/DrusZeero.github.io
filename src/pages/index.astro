@@ -5,12 +5,15 @@ import PoseFigure from "@components/PoseFigure.astro";
 import ProjectCard from "@components/ProjectCard.astro";
 import SlotCard from "@components/SlotCard.astro";
 import CardRow from "@components/CardRow.astro";
-import { SITE, HOME, HERO, SPECS, CATEGORIES, TOOLKIT, DOMAINS } from "@consts";
+import DissertationSpotlight from "@components/DissertationSpotlight.astro";
+import { SITE, HOME, HERO, SPECS, CATEGORIES, TOOLKIT, DOMAINS, DISSERTATION } from "@consts";
 import { getProjects, categoryOf } from "@lib/projects";
 import { resumeHref, hasResumePdf } from "@lib/site";
 
 const projects = await getProjects();
-const featured = [...projects.filter((p) => p.data.featured), ...projects.filter((p) => !p.data.featured)].slice(0, 6);
+// The dissertation has its own spotlight above, so it is left out of this row.
+const rowProjects = projects.filter((p) => p.slug !== DISSERTATION.SLUG);
+const featured = [...rowProjects.filter((p) => p.data.featured), ...rowProjects.filter((p) => !p.data.featured)].slice(0, 6);
 // Fill the row with one placeholder per section that has nothing yet.
 const slots = CATEGORIES.filter((c) => !projects.some((p) => categoryOf(p).SLUG === c.SLUG));
 const count = (slug: string) => projects.filter((p) => categoryOf(p).SLUG === slug).length;
@@ -41,6 +44,8 @@ const [first, ...rest] = SITE.NAME.toUpperCase().split(" ");
       {SPECS.map((s) => (<div class="spec"><b>{s.value}</b><span>{s.label}</span></div>))}
     </div>
   </div>
+
+  <DissertationSpotlight />
 
   <section class="section" id="work">
     <div class="wrap">

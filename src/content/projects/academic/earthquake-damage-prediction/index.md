@@ -5,7 +5,7 @@ date: "2023-12-01"
 status: "closed"
 tags: ["Machine learning", "XGBoost", "scikit-learn", "Python"]
 metric: { value: "0.749", label: "best test F1-score (XGBoost)" }
-# repoURL: "" # TODO(Pedro): link to the GitHub repository
+repoURL: "https://github.com/Pedrofs9/DACO"
 ---
 
 *University project, team of three. Based on the "Richter's Predictor" competition on DrivenData.*

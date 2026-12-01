@@ -1,0 +1,94 @@
+---
+title: "Ergonomic risk and fatigue from one camera"
+description: "My MSc dissertation: a computer vision system that scores the ergonomic risk of industrial operators continuously from a single RGB camera, with monocular 3D pose, an adapted RULA and a fatigue risk index."
+date: "2027-02-01"
+period: "Feb – Jul 2027"
+status: "ongoing"
+featured: true
+tags: ["3D pose estimation", "Ergonomics (RULA)", "Computer vision", "MotionBERT", "Industrial AI", "Python"]
+---
+
+import ErgoFigure from "@components/ErgoFigure.astro";
+
+*MSc dissertation in Biomedical Engineering, FEUP (University of Porto), February to July 2027, validated at industrial partner workstations. This page shows the approved plan; results will be added as each milestone is reached.*
+
+<div class="not-prose" style="margin:8px 0 28px;border:1px solid #dfe4ff;border-radius:16px;background:#f4f6ff;padding:12px"><div style="max-width:540px;margin:0 auto"><ErgoFigure /></div></div>
+
+## Problem
+
+Work-related musculoskeletal disorders are among the most common occupational health problems in Europe: three in five EU workers report musculoskeletal complaints, they are the most frequent certified occupational disease in Portugal, and they cost up to 2% of GDP in lost productivity. Bench work (assembly, inspection, packaging, finishing) combines the main risk factors: a flexed neck and trunk, short repetitive arm cycles and long exposure.
+
+Prevention works, but it starts with measuring the exposure, and today that is done in one of two ways:
+
+- **Observational methods** such as RULA, REBA or OCRA: an ergonomist watches the work and scores a few selected postures. Subjective, a snapshot, and it needs an expert on site.
+- **Direct measurement** with IMUs, EMG or optical motion capture: precise, but every operator has to wear sensors, and it mostly stays in the lab.
+
+Neither is continuous nor scalable. The need behind this project:
+
+> A way to make the ergonomic assessment of industrial operators continuous and scalable, generating ergonomic KPIs and fatigue-risk indicators that support decision-making and better working conditions.
+
+## Approach
+
+One low-cost RGB camera per workstation, nothing worn by the operator:
+
+1. **Record** the operator at the workbench.
+2. **Estimate the 3D pose** in every frame. 2D pose alone is not enough, because angles measured in the image plane change with the camera viewpoint.
+3. **Compute the joint angles** RULA needs: upper arm, lower arm, wrist, neck and trunk.
+4. **Score with an adapted RULA**: posture scores, grand score (1 to 7) and action level for every frame. RULA was chosen because it is widely used in industry, focuses on the upper limbs, neck and trunk (what bench work loads), and is defined by angle thresholds that pose estimation can measure.
+5. **Report indicators** per operator, task and session: ergonomic KPIs and a Fatigue Risk Index.
+
+### Which 3D pose model?
+
+Monocular 3D pose models differ a lot in accuracy and cost, and they are rarely compared on what ergonomics actually needs. The first work package benchmarks four configurations under the same conditions, two per paradigm:
+
+| Paradigm | Models |
+| --- | --- |
+| Direct 3D regression | BlazePose GHUM 3D, RTMW3D |
+| 2D-to-3D lifting (fed by the same YOLO26-Pose 2D detector) | MotionAGFormer-XS, MotionBERT |
+
+They are compared on Human3.6M (3D ground truth from four camera views) for position error (MPJPE, PA-MPJPE), **joint angle error per joint and its sensitivity to the camera viewpoint**, and on real workstation recordings for detection rate and keypoint stability. Speed, latency, parameters, GFLOPs and memory are measured on the same hardware.
+
+### An honest RULA
+
+A single camera cannot see everything RULA asks for, such as wrist twist or the external load. The adaptation states, for each parameter, whether it is computed, approximated or excluded, and applies a conservative rule to what cannot be observed, so ergonomists can audit and reproduce the scores.
+
+### From scores to decisions
+
+Continuous scoring produces long time series. The Fatigue Risk Index turns them into accumulated exposure over the work period, combining:
+
+- time spent at a grand score of 5 or higher,
+- area under the score curve,
+- frequency of critical scores,
+- trend of the score over the period.
+
+It is rule-based and fully interpretable, and it is **an indicator of fatigue risk, not a measurement of fatigue**. The goal is to support concrete decisions: which workstations and tasks to act on first, task rotation and workload balancing, and when to schedule rest breaks.
+
+## Validation
+
+Recordings of operators performing bench tasks at partner workstations, in two stages: a preliminary one during development to tune the system in real conditions, and a final one over longer work periods. Agreement between the automatic and a manual RULA assessment of the same recordings is measured with weighted Cohen's kappa and percentage of agreement. Joint angle accuracy, which needs a 3D reference the shop floor does not have, is measured on Human3.6M.
+
+## Work plan
+
+| Milestone | Date (2027) |
+| --- | --- |
+| M0 Proposal approved | 25 Jan |
+| M1 System design defined | 5 Mar |
+| M2 Ethics approval | 12 Mar |
+| M3 Pose model selected | 16 Apr |
+| M4 End-to-end prototype | 30 Apr |
+| M5 Fatigue risk index implemented | 21 May |
+| M6 Industrial validation completed | 4 Jun |
+| M7 Complete draft | 25 Jun |
+| M8 Dissertation submitted | 30 Jul |
+
+If validation finishes early: running the pipeline on a low-cost single-board computer with an NPU (quantised models), machine-learning variants of the fatigue index, and extension to REBA, OCRA or multi-camera setups.
+
+## Open questions
+
+- **Depth ambiguity and occlusion.** One camera, a workbench in front of the operator and hands over parts: how far off are the 3D angles, and for which joints?
+- **Viewpoint.** Every workstation allows a different camera position. How sensitive is each model to it, and what placement guidance can be given?
+- **Accuracy versus cost.** Is the best model for joint angles cheap enough to run next to the line?
+
+## Results
+
+Not yet: the project starts in February 2027. Results, what went wrong and what I would do next will be added here as the milestones are reached.
