@@ -23,7 +23,7 @@ const status = STATUS_LABEL[d.status];
     </span>
   </div>
   <div>
-    {showCategory && <div class="cat">{cat.NAV}</div>}
+    <div class="cat">{showCategory ? `${cat.NAV} · ` : ""}{d.date.getFullYear()}</div>
     <h3>{d.title}</h3>
   </div>
   {d.metric ? (

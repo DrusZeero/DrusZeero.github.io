@@ -137,7 +137,6 @@ export const PHILOSOPHY =
 export const TIMELINE = [
   { WHEN: "2019 – 2023", TITLE: "BSc Bioengineering", PLACE: "FEUP / ICBAS · University of Porto", TEXT: "Engineering for health: biology, signals, imaging and biomechanics." },
   { WHEN: "2024", TITLE: "MSc Biomedical Engineering", PLACE: "FEUP · University of Porto", TEXT: "Specialising in computer vision for health and industry." },
-  { WHEN: "Jan – Jun 2025", TITLE: "Consulting Intern", PLACE: "Vet-OncoNet (VOIce) · Porto", TEXT: "Stanford Biodesign methodology to define a decision-support system for veterinary oncology: clinical needs, stakeholder interviews, UI prototypes." },
   { WHEN: "Jul 2025", TITLE: "Computer Vision Engineer", PLACE: "MCTech Consultoria · Manaus, Brazil", TEXT: "End-to-end vision systems for automated inspection and production KPIs, deployed at the edge with ONNX." },
   { WHEN: "Oct 2026", TITLE: "AI Engineer", PLACE: "BBE Engineering · Marinha Grande, Portugal", TEXT: "AI for additive manufacturing (SLA/SLS) in the BBE.AI project." },
   { WHEN: "In progress", TITLE: "MSc dissertation", PLACE: "FEUP", TEXT: "Computer vision for ergonomic assessment (RULA/OCRA) and early fatigue detection in industrial operators, with 2D pose and 3D lifting." },
