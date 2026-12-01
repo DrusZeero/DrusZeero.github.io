@@ -9,10 +9,11 @@ import { hasResumePdf } from "@lib/site";
 const collection = (await getCollection("work")).sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf());
 const work = await Promise.all(collection.map(async (item) => ({ ...item, Content: (await item.render()).Content })));
 
-// TODO(Pedro): confirm degree names and years.
 const education = [
-  { school: "FEUP · University of Porto", degree: "MSc in Biomedical Engineering (in progress)", detail: "Dissertation: computer vision for ergonomic assessment and early fatigue detection in industrial operators." },
+  { school: "FEUP · University of Porto", when: "2024 – present", degree: "MSc in Biomedical Engineering", detail: "Dissertation: intelligent computer vision system for ergonomic assessment and early fatigue detection in industrial operators." },
+  { school: "FEUP / ICBAS · University of Porto", when: "2019 – 2023", degree: "BSc in Bioengineering", detail: "" },
 ];
+const languages = [["Portuguese", "Native"], ["English", "Professional"]];
 ---
 
 <PageLayout title={CV.TITLE} description={CV.DESCRIPTION}>
@@ -45,13 +46,17 @@ const education = [
         <h2 class="display" style="font-size:38px;margin-top:40px">Education</h2>
         {education.map((e) => (
           <div class="cv-item reveal">
+            <span class="when">{e.when}</span>
             <h3>{e.degree}</h3>
             <div class="place">{e.school}</div>
-            <p>{e.detail}</p>
+            {e.detail && <p>{e.detail}</p>}
           </div>
         ))}
       </div>
       <aside style="display:grid;gap:16px;align-content:start">
+        <div class="tool reveal"><h3><Icon name="mic" /> Languages</h3>
+          {languages.map(([l, lvl]) => <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:var(--ink);font-weight:500">{l}</span><span class="muted">{lvl}</span></div>)}
+        </div>
         {TOOLKIT.map((t) => (
           <div class="tool reveal"><h3><Icon name={t.ICON} /> {t.TITLE}</h3><div class="tags">{t.ITEMS.map((i) => <span class="chip">{i}</span>)}</div></div>
         ))}

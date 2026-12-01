@@ -45,11 +45,10 @@ npm run build    # type-check + static build into dist/
 
 ## Before going public (v1 checklist)
 
-- [ ] `public/cv/Pedro_Bandeira_CV.pdf` (the download link points here)
-- [ ] Email and LinkedIn in `src/consts.ts`
-- [ ] Real MCTech dates in `src/content/work/mctech.md`
-- [ ] Degree details in `src/pages/cv.astro`
+- [x] `public/cv/Pedro_Bandeira_CV.pdf` (current file dated March 2026: update it with BBE)
+- [x] Email and LinkedIn in `src/consts.ts`
+- [ ] Exact MCTech end month in `src/content/work/mctech.md`
+- [x] Degree details in `src/pages/cv.astro`
 - [ ] At least 2 finished case studies (MCTech inspection, dissertation)
-- [ ] Photo for the About page: `public/images/`, then set `PHOTO` in `src/consts.ts`
-- [ ] Real MCTech dates, then remove `hideDates: true`
+- [x] Photo for the About page (`public/images/pedro.webp`; keypoints in `src/components/Portrait.astro`)
 - [ ] Set `NOINDEX: false` in `src/consts.ts` so search engines can index the site

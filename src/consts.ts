@@ -2,7 +2,6 @@ import type { Site, Metadata, Social, Category } from "@types";
 
 // ─────────────────────────────────────────────────────────────
 // Everything you normally edit lives in this file.
-// TODO(Pedro): EMAIL, LinkedIn URL, PHOTO, and the CV PDF.
 // ─────────────────────────────────────────────────────────────
 
 export const SITE: Site = {
@@ -10,12 +9,12 @@ export const SITE: Site = {
   SHORT: "PEDRO",
   ROLE: "AI Engineer · Computer Vision",
   LOCATION: "Portugal",
-  EMAIL: "",
+  EMAIL: "pedrobandeirabme@outlook.com",
   // Drop the PDF at public/cv/Pedro_Bandeira_CV.pdf and the Resume buttons start downloading it.
   CV_PATH: "/cv/Pedro_Bandeira_CV.pdf",
   // Put a photo (ideally transparent PNG) in public/images/ and set e.g. "/images/pedro.png".
   // While empty, the About page shows a pose-estimation silhouette instead.
-  PHOTO: "",
+  PHOTO: "/images/pedro.webp",
   // Work-in-progress mode: search engines are asked not to index the site. Set to false for v1.
   NOINDEX: true,
 };
@@ -53,7 +52,7 @@ export const SPECS = [
   { value: "End-to-end", label: "From data collection and annotation to ONNX on the line" },
   { value: "Industry 4.0", label: "Visual inspection and additive manufacturing (SLA/SLS)" },
   { value: "3D pose", label: "Monocular pose for ergonomics (RULA) and fatigue" },
-  { value: "Biomedical", label: "Engineer by training, FEUP · University of Porto" },
+  { value: "Biomedical", label: "Bioengineering BSc and Biomedical Engineering MSc, University of Porto" },
 ];
 
 // Project sections. Order = order everywhere on the site.
@@ -102,10 +101,10 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const TOOLKIT = [
-  { TITLE: "Detection & vision", ICON: "scan", ITEMS: ["YOLO (Ultralytics)", "RT-DETR", "OpenCV"] },
-  { TITLE: "Pose & biomechanics", ICON: "pose", ITEMS: ["MediaPipe", "ViTPose", "MotionBERT", "RULA"] },
-  { TITLE: "ML engineering", ICON: "cpu", ITEMS: ["Python", "PyTorch", "ONNX", "Docker"] },
-  { TITLE: "Data", ICON: "layers", ITEMS: ["Roboflow", "CVAT", "Annotation pipelines", "MATLAB"] },
+  { TITLE: "Detection & vision", ICON: "scan", ITEMS: ["YOLO (Ultralytics)", "RT-DETR", "U-Net", "OpenCV"] },
+  { TITLE: "Pose & biomechanics", ICON: "pose", ITEMS: ["MediaPipe / BlazePose", "ViTPose", "MotionBERT", "RULA · OCRA"] },
+  { TITLE: "ML engineering", ICON: "cpu", ITEMS: ["Python", "PyTorch", "TensorFlow / Keras", "scikit-learn", "ONNX", "Docker"] },
+  { TITLE: "Data & tools", ICON: "layers", ITEMS: ["Roboflow", "CVAT", "SQL", "C++", "MATLAB", "LabVIEW"] },
 ];
 
 // Scrolling band on the home page.
@@ -123,12 +122,12 @@ export const DOMAINS = [
 
 // About page: detection-style labels around the portrait (3 left, 3 right).
 export const PORTRAIT_LABELS = [
-  { TEXT: "biomedical_engineer", NOTE: "FEUP, University of Porto", SCORE: "0.99" },
+  { TEXT: "biomedical_engineer", NOTE: "University of Porto, BSc + MSc", SCORE: "0.99" },
   { TEXT: "ai_engineer", NOTE: "Additive manufacturing at BBE", SCORE: "0.98" },
   { TEXT: "vision_on_the_line", NOTE: "Inspection systems, end to end", SCORE: "0.97" },
   { TEXT: "pose_3d", NOTE: "Ergonomics & fatigue research", SCORE: "0.96" },
   { TEXT: "brazil_to_portugal", NOTE: "Manaus → Marinha Grande", SCORE: "0.95" },
-  { TEXT: "agent_builder", NOTE: "Designing multi-agent pipelines", SCORE: "0.94" },
+  { TEXT: "biodesign", NOTE: "Clinical needs first, then the tech", SCORE: "0.94" },
 ];
 
 export const PHILOSOPHY =
@@ -136,10 +135,12 @@ export const PHILOSOPHY =
 
 // About page timeline, oldest first. Leave WHEN empty if you have not added the date yet.
 export const TIMELINE = [
-  { WHEN: "", TITLE: "Biomedical Engineering", PLACE: "FEUP · University of Porto", TEXT: "Engineering for health: signals, imaging, biomechanics." },
-  { WHEN: "", TITLE: "Computer Vision Engineer", PLACE: "MCTech · Manaus, Brazil", TEXT: "Automated inspection on production lines, from requirements and data to ONNX deployment." },
-  { WHEN: "Oct 2026", TITLE: "AI Engineer", PLACE: "BBE Engineering · Marinha Grande", TEXT: "AI for additive manufacturing (SLA/SLS) in the BBE.AI project." },
-  { WHEN: "2027", TITLE: "MSc dissertation", PLACE: "FEUP", TEXT: "Monocular 3D pose for ergonomic assessment and early fatigue detection in industrial operators." },
+  { WHEN: "2019 – 2023", TITLE: "BSc Bioengineering", PLACE: "FEUP / ICBAS · University of Porto", TEXT: "Engineering for health: biology, signals, imaging and biomechanics." },
+  { WHEN: "2024", TITLE: "MSc Biomedical Engineering", PLACE: "FEUP · University of Porto", TEXT: "Specialising in computer vision for health and industry." },
+  { WHEN: "Jan – Jun 2025", TITLE: "Consulting Intern", PLACE: "Vet-OncoNet (VOIce) · Porto", TEXT: "Stanford Biodesign methodology to define a decision-support system for veterinary oncology: clinical needs, stakeholder interviews, UI prototypes." },
+  { WHEN: "Jul 2025", TITLE: "Computer Vision Engineer", PLACE: "MCTech Consultoria · Manaus, Brazil", TEXT: "End-to-end vision systems for automated inspection and production KPIs, deployed at the edge with ONNX." },
+  { WHEN: "Oct 2026", TITLE: "AI Engineer", PLACE: "BBE Engineering · Marinha Grande, Portugal", TEXT: "AI for additive manufacturing (SLA/SLS) in the BBE.AI project." },
+  { WHEN: "In progress", TITLE: "MSc dissertation", PLACE: "FEUP", TEXT: "Computer vision for ergonomic assessment (RULA/OCRA) and early fatigue detection in industrial operators, with 2D pose and 3D lifting." },
 ];
 
 export const COMPETENCIES = [
@@ -151,7 +152,7 @@ export const COMPETENCIES = [
 
 export const SOCIALS: Social[] = [
   { NAME: "github", LABEL: "GitHub", HREF: "https://github.com/DrusZeero", ICON: "github" },
-  { NAME: "linkedin", LABEL: "LinkedIn", HREF: "", ICON: "linkedin" }, // TODO(Pedro)
+  { NAME: "linkedin", LABEL: "LinkedIn", HREF: "https://www.linkedin.com/in/pedrobandeirabme/", ICON: "linkedin" },
 ];
 
 export const INQUIRY_TYPES = [

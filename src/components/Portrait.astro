@@ -1,15 +1,29 @@
 ---
 // About-page portrait. Shows the photo from SITE.PHOTO, or a face-landmark silhouette until there is one.
 import { SITE } from "@consts";
+
+// Keypoints for the current photo (340×430 frame). Re-place them if you change the photo.
+const P = {
+  ls: [103, 150], rs: [235, 148], le: [88, 245], re: [252, 240],
+  lw: [98, 322], rw: [240, 325], lh: [111, 345], rh: [228, 345],
+} as const;
+type Key = keyof typeof P;
+const bones: [Key, Key][] = [["ls", "rs"], ["ls", "le"], ["le", "lw"], ["rs", "re"], ["re", "rw"], ["ls", "lh"], ["rs", "rh"], ["lh", "rh"]];
 ---
 
 {SITE.PHOTO ? (
-  <svg viewBox="0 0 340 430" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
-    <rect x="30" y="16" width="280" height="400" rx="4" fill="none" stroke="#ff5a36" stroke-width="2" />
-    <rect x="30" y="-8" width="110" height="24" rx="4" fill="#ff5a36" />
-    <text x="38" y="9" style="fill:#fff;font:600 12.5px var(--mono)">pedro 0.99</text>
-  </svg>
-  <img src={SITE.PHOTO} alt={`Portrait of ${SITE.NAME}`} width="340" height="430" loading="lazy" />
+  <>
+    <img src={SITE.PHOTO} alt={`Portrait of ${SITE.NAME}`} width="340" height="430" loading="lazy" />
+    <svg viewBox="0 0 340 430" aria-hidden="true" class="photo-overlay">
+      <g class="pose-bone" style="stroke-width:2;opacity:.75">
+        {bones.map(([a, b]) => <line x1={P[a][0]} y1={P[a][1]} x2={P[b][0]} y2={P[b][1]} />)}
+      </g>
+      {Object.values(P).map(([x, y]) => <circle cx={x} cy={y} r="4.5" class="pose-joint" />)}
+      <rect x="56" y="26" width="214" height="404" rx="4" class="pose-box" />
+      <rect x="56" y="2" width="110" height="24" rx="4" fill="#ff5a36" />
+      <text x="64" y="19" style="fill:#fff;font:600 12.5px var(--mono)">pedro 0.99</text>
+    </svg>
+  </>
 ) : (
   <svg viewBox="0 0 340 430" role="img" aria-label="Placeholder portrait: head and shoulders with face landmarks">
     <path d="M30 430c6-78 52-112 110-124v-34c-26-16-42-46-42-84 0-52 32-92 72-92s72 40 72 92c0 38-16 68-42 84v34c58 12 104 46 110 124Z" fill="#dde3ff" />

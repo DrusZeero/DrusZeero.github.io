@@ -1,12 +1,13 @@
 ---
-company: "MCTech"
+company: "MCTech Consultoria"
 role: "Computer Vision Engineer"
 location: "Manaus, Brazil"
-# TODO(Pedro): replace with your real start and end dates (placeholder values).
-dateStart: "2025-01-01"
-dateEnd: "2026-01-01"
-hideDates: true # set to false once the dates above are real
+dateStart: "2025-07-01"
+dateEnd: "2026" # TODO(Pedro): exact end month
 ---
 
-Automated visual inspection on production lines, end to end: requirements, data collection,
-annotation, model training, decision logic and ONNX export for deployment.
+- Designed and deployed end-to-end computer vision solutions for process analysis and automated inspection, extracting production KPIs and improving operational quality.
+- Owned the full pipeline: process analysis, data acquisition, dataset curation, annotation, training, fine-tuning and decision logic.
+- Converted trained models to ONNX for edge deployment.
+- Supported client meetings to turn industrial requirements into feasible solutions.
+- Developed intent handlers and query logic for a LLaMA-based AI chatbot, validating API interactions with Postman.

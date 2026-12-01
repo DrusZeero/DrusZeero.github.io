@@ -7,7 +7,8 @@ const work = defineCollection({
     role: z.string(),
     location: z.string().optional(),
     dateStart: z.coerce.date(),
-    dateEnd: z.union([z.coerce.date(), z.string()]),
+    // A full date, a bare year ("2026", shown as is) or text such as "Present".
+    dateEnd: z.union([z.string().regex(/^\d{4}$/), z.coerce.date(), z.string()]),
     hideDates: z.boolean().default(false), // true while dates are placeholders
   }),
 });

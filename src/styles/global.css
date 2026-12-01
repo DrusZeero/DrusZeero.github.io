@@ -281,6 +281,7 @@ a.card:hover .card-foot .go .icon { transform: translateX(4px); }
 .portrait { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px) minmax(0, 1fr); align-items: stretch; gap: 0; min-height: 440px; }
 .portrait-photo { position: relative; grid-column: 2; align-self: end; }
 .portrait-photo img, .portrait-photo svg { display: block; width: 100%; height: auto; }
+.portrait-photo .photo-overlay { position: absolute; inset: 0; height: 100%; overflow: visible; pointer-events: none; }
 .labels { display: flex; flex-direction: column; justify-content: space-between; padding: 12px 0 40px; gap: 18px; position: relative; z-index: 1; }
 .labels.left { align-items: flex-end; text-align: right; }
 .det { position: relative; max-width: 230px; }
@@ -367,6 +368,8 @@ a.crow:hover { border-color: #c7cfff; transform: translateX(3px); }
 .cv-item h3 { margin: 4px 0 0; font-size: 19px; color: var(--ink); }
 .cv-item .place { color: var(--accent); font-weight: 600; font-size: 14.5px; }
 .cv-item p { margin: 8px 0 0; }
+.cv-item ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; list-style: disc; }
+.cv-item li::marker { color: var(--accent); }
 .when { font-size: 13px; color: var(--muted); font-weight: 500; }
 @media (max-width: 860px) { .cv-grid { grid-template-columns: minmax(0, 1fr); } }
 
