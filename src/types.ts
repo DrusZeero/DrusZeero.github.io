@@ -3,6 +3,7 @@ export type Site = {
   ROLE: string;
   EMAIL: string;
   CV_PATH: string;
+  NOINDEX: boolean;
   NUM_WORKS_ON_HOMEPAGE: number;
   NUM_PROJECTS_ON_HOMEPAGE: number;
 };

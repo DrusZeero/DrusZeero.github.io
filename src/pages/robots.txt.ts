@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
+import { SITE } from "@consts";
 
 const robotsTxt = `
 User-agent: *
-Allow: /
+${SITE.NOINDEX ? "Disallow: /" : "Allow: /"}
 
 Sitemap: ${new URL("sitemap-index.xml", import.meta.env.SITE).href}
 `.trim();

@@ -98,9 +98,7 @@ const socials = SOCIALS.filter((s) => s.HREF);
         <ul class="flex flex-col space-y-4">
           {work.map((entry) => (
             <li>
-              <div class="text-sm opacity-75">
-                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-              </div>
+              {!entry.data.hideDates && <div class="text-sm opacity-75">{dateRange(entry.data.dateStart, entry.data.dateEnd)}</div>}
               <div class="font-semibold text-black dark:text-white">
                 {entry.data.company}
               </div>

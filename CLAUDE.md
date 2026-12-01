@@ -9,7 +9,9 @@ Audience: recruiters and engineers at foreign companies hiring remotely. All sit
 - Sections (order matters): computer-vision, biomedical, agents, academic. Defined in `src/consts.ts` (CATEGORIES).
 - Projects are folders: `src/content/projects/<section>/<project>/index.md`. Use `src/content/projects/_template.md`.
 - Every project is a case study: Problem, Approach, Results, What went wrong, What I'd do next.
-- Repo stays private until v1 is ready. Then: repo name `DrusZeero.github.io`, public, Pages via `.github/workflows/deploy.yml` (manual trigger for now).
+- Repo `DrusZeero.github.io`, published on GitHub Pages from `main` via `.github/workflows/deploy.yml`.
+- Until v1, the site is public but in work-in-progress mode: `SITE.NOINDEX = true` in `src/consts.ts` (noindex meta + robots Disallow). Set it to false for the v1 launch.
+- Placeholder work dates are hidden with `hideDates: true` in `src/content/work/*.md`.
 - Keep it simple: no new frameworks, no CMS. Visual changes go in Tailwind classes and `src/styles/global.css`.
 
 ## Rules

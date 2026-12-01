@@ -42,7 +42,7 @@ const skills = [
         <ul class="flex flex-col space-y-6">
           {work.map((entry) => (
             <li>
-              <div class="text-sm opacity-75">{dateRange(entry.data.dateStart, entry.data.dateEnd)}</div>
+              {!entry.data.hideDates && <div class="text-sm opacity-75">{dateRange(entry.data.dateStart, entry.data.dateEnd)}</div>}
               <div class="font-semibold text-black dark:text-white">{entry.data.company}</div>
               <div class="text-sm opacity-75">{entry.data.role}{entry.data.location && ` · ${entry.data.location}`}</div>
               <article><entry.Content /></article>

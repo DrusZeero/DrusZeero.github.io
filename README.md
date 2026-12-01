@@ -50,4 +50,5 @@ npm run build    # type-check + static build into dist/
 - [ ] At least 2 finished case studies (MCTech inspection, dissertation)
 - [ ] Photo for the About page (optional)
 - [ ] Favicon in `public/`
-- [ ] Rename repo to `DrusZeero.github.io`, make it public, enable Pages (Source: GitHub Actions) and add the push trigger in `.github/workflows/deploy.yml`
+- [ ] Real MCTech dates, then remove `hideDates: true`
+- [ ] Set `NOINDEX: false` in `src/consts.ts` so search engines can index the site

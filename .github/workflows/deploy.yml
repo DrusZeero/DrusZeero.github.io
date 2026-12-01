@@ -1,11 +1,9 @@
 name: Deploy to GitHub Pages
 
-# Manual for now: the repository is private while the site is being built.
-# When going public, enable Pages (Settings > Pages > Source: GitHub Actions)
-# and add a push trigger:
-#   push:
-#     branches: [main]
+# Requires: public repo + Settings > Pages > Source: GitHub Actions.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

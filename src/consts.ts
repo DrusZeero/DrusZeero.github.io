@@ -6,6 +6,8 @@ export const SITE: Site = {
   ROLE: "AI Engineer · Computer Vision",
   EMAIL: "",
   CV_PATH: "/cv/Pedro_Bandeira_CV.pdf",
+  // Work-in-progress mode: tells search engines not to index the site. Set to false for v1.
+  NOINDEX: true,
   NUM_WORKS_ON_HOMEPAGE: 2,
   NUM_PROJECTS_ON_HOMEPAGE: 4,
 };
