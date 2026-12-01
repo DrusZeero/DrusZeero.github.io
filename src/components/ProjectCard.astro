@@ -10,7 +10,7 @@ const d = entry.data;
 const status = STATUS_LABEL[d.status];
 ---
 
-<a href={`/projects/${entry.slug}`} class="card" data-cat={cat.SLUG}>
+<a href={`/projects/${entry.slug}`} class="card" data-cat={cat.SLUG} data-status={d.status}>
   <div class="card-top">
     {d.org ? (
       <span class="org-tile" style={`background:${d.org.color}`} title={d.org.name}>{d.org.short}</span>
@@ -19,7 +19,7 @@ const status = STATUS_LABEL[d.status];
     )}
     <span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
       {d.featured && <span class="pill"><Icon name="star" size={12} /> Featured</span>}
-      {status && <span class="pill mark">{status}</span>}
+      <span class={d.status === "ongoing" ? "pill mark" : "pill ghost"}>{d.status === "ongoing" && <span class="live-dot" aria-hidden="true"></span>}{status}</span>
     </span>
   </div>
   <div>

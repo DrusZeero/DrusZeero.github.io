@@ -40,7 +40,7 @@ const date = d.date.toLocaleDateString("en-GB", { month: "short", year: "numeric
         {d.org && <span class="pill ghost">{d.org.name}</span>}
         <span class="pill">{cat.NAV}</span>
         <span class="pill ghost">{date}</span>
-        {status && <span class="pill mark">{status}</span>}
+        <span class={d.status === "ongoing" ? "pill mark" : "pill ghost"}>{status}</span>
       </div>
       <p class="lead" style="margin:6px 0 0">{d.description}</p>
       <div class="case-grid">

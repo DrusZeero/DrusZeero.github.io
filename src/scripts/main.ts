@@ -64,28 +64,37 @@ document.querySelectorAll<HTMLElement>("[data-row]").forEach((row) => {
   update();
 });
 
-// Filter chips (projects page)
-document.querySelectorAll<HTMLElement>("[data-filters]").forEach((group) => {
-  const target = document.querySelector<HTMLElement>(group.dataset.filters!);
-  const empty = document.querySelector<HTMLElement>(group.dataset.empty ?? "");
-  const buttons = group.querySelectorAll<HTMLButtonElement>("button[data-filter]");
+// Filter chips (projects page): one group by area, one by status, combined.
+document.querySelectorAll<HTMLElement>("[data-filters]").forEach((root) => {
+  const target = document.querySelector<HTMLElement>(root.dataset.filters!);
+  const empty = document.querySelector<HTMLElement>(root.dataset.empty ?? "");
+  const buttons = root.querySelectorAll<HTMLButtonElement>("button[data-filter]");
+  const state: Record<string, string> = { cat: "all", status: "all" };
+  const apply = () => {
+    let shown = 0;
+    target?.querySelectorAll<HTMLElement>("[data-cat]").forEach((card) => {
+      const ok =
+        (state.cat === "all" || card.dataset.cat === state.cat) &&
+        (state.status === "all" || card.dataset.status === state.status);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+    const tag = state.cat !== "all" ? state.cat : state.status !== "all" ? state.status : "";
+    history.replaceState(null, "", tag ? `#${tag}` : location.pathname);
+  };
   buttons.forEach((b) =>
     b.addEventListener("click", () => {
-      const f = b.dataset.filter!;
-      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      let shown = 0;
-      target?.querySelectorAll<HTMLElement>("[data-cat]").forEach((card) => {
-        const show = f === "all" || card.dataset.cat === f;
-        card.hidden = !show;
-        if (show) shown++;
+      const key = b.dataset.key ?? "cat";
+      state[key] = b.dataset.filter!;
+      buttons.forEach((x) => {
+        if ((x.dataset.key ?? "cat") === key) x.setAttribute("aria-pressed", String(x === b));
       });
-      if (empty) empty.hidden = shown > 0;
-      if (f === "all") history.replaceState(null, "", location.pathname);
-      else history.replaceState(null, "", `#${f}`);
+      apply();
     }),
   );
   const fromHash = location.hash.slice(1);
-  group.querySelector<HTMLButtonElement>(`button[data-filter="${fromHash}"]`)?.click();
+  if (fromHash) root.querySelector<HTMLButtonElement>(`button[data-filter="${fromHash}"]`)?.click();
 });
 
 // Contact form → prefilled email

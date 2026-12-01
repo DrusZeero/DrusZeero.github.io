@@ -5,7 +5,7 @@
 title: "Project title"
 description: "One sentence: what it does and for whom."
 date: "2026-12-01"
-status: "done"            # planned | in-progress | done
+status: "closed"          # ongoing | closed
 featured: false           # true = shown first on the home page
 tags: ["PyTorch", "YOLO"]
 repoURL: ""               # optional

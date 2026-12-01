@@ -9,6 +9,7 @@ import { getProjects, categoryOf } from "@lib/projects";
 const projects = await getProjects();
 const count = (slug: string) => projects.filter((p) => categoryOf(p).SLUG === slug).length;
 const slots = CATEGORIES.filter((c) => count(c.SLUG) === 0);
+const byStatus = (st: string) => projects.filter((p) => p.data.status === st).length;
 ---
 
 <PageLayout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
@@ -21,19 +22,27 @@ const slots = CATEGORIES.filter((c) => count(c.SLUG) === 0);
   </section>
   <section class="section tight">
     <div class="wrap">
-      <div class="filters" role="group" aria-label="Filter projects by area" data-filters="#project-grid" data-empty="#project-empty">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="count">{projects.length}</span></button>
-        {CATEGORIES.map((c) => (
-          <button class="filter" type="button" data-filter={c.SLUG} aria-pressed="false">
-            <Icon name={c.ICON} size={16} /> {c.NAV} <span class="count">{count(c.SLUG)}</span>
-          </button>
-        ))}
+      <div class="filter-row" data-filters="#project-grid" data-empty="#project-empty">
+        <div class="filters" role="group" aria-label="Filter projects by area">
+          <button class="filter" type="button" data-key="cat" data-filter="all" aria-pressed="true">All areas <span class="count">{projects.length}</span></button>
+          {CATEGORIES.map((c) => (
+            <button class="filter" type="button" data-key="cat" data-filter={c.SLUG} aria-pressed="false">
+              <Icon name={c.ICON} size={16} /> {c.NAV} <span class="count">{count(c.SLUG)}</span>
+            </button>
+          ))}
+        </div>
+        <span class="filter-sep" aria-hidden="true"></span>
+        <div class="filters" role="group" aria-label="Filter projects by status">
+          <button class="filter" type="button" data-key="status" data-filter="all" aria-pressed="true">Any status</button>
+          <button class="filter" type="button" data-key="status" data-filter="ongoing" aria-pressed="false"><span class="live-dot" aria-hidden="true"></span> On-going <span class="count">{byStatus("ongoing")}</span></button>
+          <button class="filter" type="button" data-key="status" data-filter="closed" aria-pressed="false">Closed <span class="count">{byStatus("closed")}</span></button>
+        </div>
       </div>
       <div class="grid-cards" id="project-grid">
         {projects.map((p) => <ProjectCard entry={p} />)}
         {slots.map((c) => <SlotCard category={c} />)}
       </div>
-      <p id="project-empty" class="muted" hidden>No projects in this area yet.</p>
+      <p id="project-empty" class="muted" hidden>No projects match these filters yet.</p>
     </div>
   </section>
 </PageLayout>

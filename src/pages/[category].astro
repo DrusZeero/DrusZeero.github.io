@@ -31,9 +31,17 @@ const others = CATEGORIES.filter((c) => c.SLUG !== category.SLUG);
         <CoverArt seed={category.SLUG} hue={category.HUE} icon={category.ICON} />
       </div>
       {projects.length ? (
-        <div class="grid-cards">
-          {projects.map((p) => <ProjectCard entry={p} showCategory={false} />)}
-        </div>
+        <>
+          {[["ongoing", "On-going"], ["closed", "Closed"]].map(([st, label]) => {
+            const list = projects.filter((p) => p.data.status === st);
+            return list.length > 0 && (
+              <div style="margin-bottom:36px">
+                <h2 class="display" style="font-size:30px;margin-bottom:16px">{label} <span class="muted" style="font-size:20px">{list.length}</span></h2>
+                <div class="grid-cards">{list.map((p) => <ProjectCard entry={p} showCategory={false} />)}</div>
+              </div>
+            );
+          })}
+        </>
       ) : (
         <div class="empty reveal">
           <span class="badge-icon" style="width:52px;height:52px"><Icon name={category.ICON} size={24} /></span>
