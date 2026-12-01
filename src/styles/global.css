@@ -345,6 +345,12 @@ a.card:hover .card-foot .go .icon { transform: translateX(4px); }
 .side-links a { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; text-decoration: none; color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--line); }
 .side-links a:last-child { border: 0; }
 @media (max-width: 900px) { .case-grid { grid-template-columns: minmax(0, 1fr); } .case-side { position: static; } }
+.side-docs { display: grid; gap: 4px; }
+.side-docs a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px; margin: 0 -8px; border-radius: var(--radius-sm); text-decoration: none; color: var(--ink); transition: background .2s; }
+.side-docs a:hover { background: var(--tint-2); }
+.side-docs .icon { color: var(--accent); margin-top: 2px; }
+.side-docs b { display: block; font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+.side-docs small { display: block; font-size: 12.5px; color: var(--muted); }
 .prose-case { max-width: 70ch; }
 .prose-case h2 { font-family: var(--display); text-transform: uppercase; font-size: 34px; line-height: 1; color: var(--ink); letter-spacing: .01em; }
 .prose-case h2::before { content: ""; display: block; width: 28px; height: 3px; background: var(--mark); margin-bottom: 12px; }

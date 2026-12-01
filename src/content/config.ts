@@ -31,6 +31,8 @@ const projects = defineCollection({
     demoURL: z.string().optional(),
     repoURL: z.string().optional(),
     paperURL: z.string().optional(),
+    // Reports, slides or posters, served from public/docs/. e.g. { label: "Report", href: "/docs/x/report.pdf", note: "PDF, 2 pages" }
+    documents: z.array(z.object({ label: z.string(), href: z.string(), note: z.string().optional() })).default([]),
     // Optional big number on the card, e.g. { value: "98.7%", label: "defect recall" }. Real numbers only.
     metric: z.object({ value: z.string(), label: z.string() }).optional(),
     // Optional organisation tile, e.g. { short: "BBE", name: "BBE Engineering", color: "#0f4c81" }.

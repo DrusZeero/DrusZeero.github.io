@@ -5,6 +5,8 @@ date: "2025-06-01"
 status: "closed"
 tags: ["Digital health", "Telemedicine", "Figma", "Scrum"]
 metric: { value: "4.5 / 5", label: "usefulness in user validation" }
+documents:
+  - { label: "Final presentation", href: "/docs/teleterm/teleterm-final-presentation.pdf", note: "PDF, 27 slides" }
 ---
 
 *Master's course project, team of three. Design prototype in Figma; no code.*

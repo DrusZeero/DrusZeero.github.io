@@ -5,6 +5,9 @@ date: "2023-07-01"
 status: "closed"
 tags: ["Medical imaging", "Segmentation", "MATLAB", "Decision trees"]
 metric: { value: "0.82", label: "F1-score on the test set (malignancy)" }
+documents:
+  - { label: "Project report", href: "/docs/lung-nodule-ct/lung-nodule-ct-report.pdf", note: "PDF, 2 pages" }
+  - { label: "Final presentation", href: "/docs/lung-nodule-ct/lung-nodule-ct-slides.pdf", note: "PDF, 20 slides" }
 ---
 
 *University project (Bioengineering BSc, FEUP), team of four. Written in MATLAB.*

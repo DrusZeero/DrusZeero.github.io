@@ -4,6 +4,9 @@ description: "Biodesign-driven concept for software that helps veterinarians dec
 date: "2025-06-02"
 status: "closed"
 tags: ["Health innovation", "Stanford Biodesign", "Business strategy"]
+documents:
+  - { label: "Project report", href: "/docs/voice/voice-report.pdf", note: "PDF, 29 pages" }
+  - { label: "Final presentation", href: "/docs/voice/voice-final-presentation.pdf", note: "PDF, 30 slides" }
 ---
 
 *Master's course project in a business setting (Management and Innovation in Bioengineering), team of six, with the Vet-OncoNet network.*

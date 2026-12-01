@@ -6,6 +6,8 @@ status: "closed"
 tags: ["Machine learning", "XGBoost", "scikit-learn", "Python"]
 metric: { value: "0.749", label: "best test F1-score (XGBoost)" }
 repoURL: "https://github.com/Pedrofs9/DACO"
+documents:
+  - { label: "Final presentation", href: "/docs/earthquake-damage-prediction/earthquake-damage-slides.pdf", note: "PDF, 25 slides" }
 ---
 
 *University project, team of three. Based on the "Richter's Predictor" competition on DrivenData.*

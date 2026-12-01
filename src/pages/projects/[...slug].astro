@@ -52,6 +52,16 @@ const date = d.period ?? String(d.date.getFullYear());
           {d.tags.length > 0 && (
             <div class="side-box"><h4>Skills & topics</h4><div class="tags">{d.tags.map((t) => <span class="chip">{t}</span>)}</div></div>
           )}
+          {d.documents.length > 0 && (
+            <div class="side-box side-docs"><h4>Documents</h4>
+              {d.documents.map((doc) => (
+                <a href={doc.href} target="_blank" rel="noopener">
+                  <Icon name="file" size={18} />
+                  <span><b>{doc.label}</b>{doc.note && <small>{doc.note}</small>}</span>
+                </a>
+              ))}
+            </div>
+          )}
           {links.length > 0 && (
             <div class="side-box side-links"><h4>Links</h4>
               {links.map(([label, href]) => <a href={href} target="_blank" rel="noopener">{label} <Icon name="external" size={16} /></a>)}
