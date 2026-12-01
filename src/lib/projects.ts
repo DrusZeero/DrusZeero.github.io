@@ -22,7 +22,7 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export const STATUS_LABEL: Record<Project["data"]["status"], string> = {
-  planned: "planned",
-  "in-progress": "in progress",
+  planned: "Planned",
+  "in-progress": "In progress",
   done: "",
 };

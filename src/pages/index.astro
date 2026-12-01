@@ -1,144 +1,136 @@
 ---
-import { getCollection } from "astro:content";
-import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
-import ArrowCard from "@components/ArrowCard.astro";
-import Link from "@components/Link.astro";
-import { dateRange } from "@lib/utils";
+import Icon from "@components/Icon.astro";
+import PoseFigure from "@components/PoseFigure.astro";
+import ProjectCard from "@components/ProjectCard.astro";
+import SlotCard from "@components/SlotCard.astro";
+import CardRow from "@components/CardRow.astro";
+import { SITE, HOME, HERO, SPECS, CATEGORIES, TOOLKIT, DOMAINS } from "@consts";
 import { getProjects, categoryOf } from "@lib/projects";
-import { SITE, HOME, SOCIALS, CATEGORIES } from "@consts";
+import { resumeHref, hasResumePdf } from "@lib/site";
 
-const all = await getProjects();
-const featured = [
-  ...all.filter((p) => p.data.featured),
-  ...all.filter((p) => !p.data.featured),
-].slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
-
-const allwork = (await getCollection("work"))
-  .sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf())
-  .slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
-
-const work = await Promise.all(
-  allwork.map(async (item) => {
-    const { Content } = await item.render();
-    return { ...item, Content };
-  })
-);
-
-const socials = SOCIALS.filter((s) => s.HREF);
+const projects = await getProjects();
+const featured = [...projects.filter((p) => p.data.featured), ...projects.filter((p) => !p.data.featured)].slice(0, 6);
+// Fill the row with one placeholder per section that has nothing yet.
+const slots = CATEGORIES.filter((c) => !projects.some((p) => categoryOf(p).SLUG === c.SLUG));
+const count = (slug: string) => projects.filter((p) => categoryOf(p).SLUG === slug).length;
+const [first, ...rest] = SITE.NAME.toUpperCase().split(" ");
 ---
 
-<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
-  <Container>
-    <h4 class="animate font-semibold text-black dark:text-white">
-      Hi, I'm Pedro.
-    </h4>
-    <div class="space-y-16">
-      <section>
-        <article class="space-y-4">
-          <p class="animate">
-            I'm an AI engineer and biomedical engineer. I build computer vision systems that
-            run in the real world: automated inspection on production lines, additive
-            manufacturing, and 3D human pose for ergonomics and fatigue.
-          </p>
-          <p class="animate">
-            My work sits between two fields, <Link href="/computer-vision">industrial AI</Link> and
-            <Link href="/biomedical">biomedical AI</Link>, and I increasingly build the
-            <Link href="/agents">agent systems</Link> that generate data, train and evaluate the models.
-          </p>
-          <p class="animate">
-            <Link href="/about">More about me</Link> / <Link href={SITE.CV_PATH} external>download CV (PDF)</Link>
-          </p>
-        </article>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            Selected projects
-          </h5>
-          <Link href="/projects">
-            See all projects
-          </Link>
+<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION} fullTitle>
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="particles" data-particles></div>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">{HERO.EYEBROW}</p>
+        <h1 class="display hero-name"><span>{first}</span><span class="accent">{rest.join(" ")}</span></h1>
+        <p class="lead">{HERO.SUMMARY}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">View portfolio <Icon name="arrowDown" size={17} /></a>
+          <a class="btn btn-outline" href="/contact">Contact me</a>
         </div>
-        <ul class="flex flex-col gap-4">
-          {featured.map((project) => (
-            <li>
-              <ArrowCard entry={project} label={categoryOf(project).NAV} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-6">
-        <h5 class="font-semibold text-black dark:text-white">
-          Browse by area
-        </h5>
-        <ul class="grid gap-4 sm:grid-cols-2">
-          {CATEGORIES.map((c) => (
-            <li>
-              <a href={`/${c.SLUG}`} class="block h-full py-3 px-4 rounded-lg border border-black/15 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-300 ease-in-out">
-                <div class="font-semibold text-black dark:text-white">{c.TITLE}</div>
-                <div class="text-sm">{c.DESCRIPTION}</div>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">
-            Work experience
-          </h5>
-          <Link href="/cv">
-            Full CV
-          </Link>
-        </div>
-        <ul class="flex flex-col space-y-4">
-          {work.map((entry) => (
-            <li>
-              {!entry.data.hideDates && <div class="text-sm opacity-75">{dateRange(entry.data.dateStart, entry.data.dateEnd)}</div>}
-              <div class="font-semibold text-black dark:text-white">
-                {entry.data.company}
-              </div>
-              <div class="text-sm opacity-75">
-                {entry.data.role}{entry.data.location && ` · ${entry.data.location}`}
-              </div>
-              <article>
-                <entry.Content />
-              </article>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-black dark:text-white">
-          Get in touch
-        </h5>
-        <article>
-          <p>
-            Open to conversations about computer vision, biomedical AI and agent systems,
-            including remote roles.
-          </p>
-        </article>
-        <ul class="flex flex-wrap gap-2">
-          {socials.map((s, i) => (
-            <li class="flex gap-x-2 text-nowrap">
-              {i > 0 && "/"}
-              <Link href={s.HREF} external aria-label={`${SITE.NAME} on ${s.NAME}`}>
-                {s.NAME}
-              </Link>
-            </li>
-          ))}
-          {SITE.EMAIL && (
-            <li class="line-clamp-1">
-              / <Link href={`mailto:${SITE.EMAIL}`} aria-label={`Email ${SITE.NAME}`}>{SITE.EMAIL}</Link>
-            </li>
-          )}
-        </ul>
-      </section>
+      </div>
+      <div class="hero-figure"><PoseFigure /></div>
     </div>
-  </Container>
+    <a href="#work" class="scroll-cue" aria-label="Scroll to work"><Icon name="arrowDown" size={22} /></a>
+  </section>
+
+  <div class="wrap">
+    <div class="specs reveal">
+      {SPECS.map((s) => (<div class="spec"><b>{s.value}</b><span>{s.label}</span></div>))}
+    </div>
+  </div>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="display">Featured projects</h2>
+          <p>Each project is written as a case study: the problem, the approach, the results and what went wrong.</p>
+        </div>
+        <a class="btn btn-ghost" href="/projects">All projects <Icon name="arrowRight" size={17} /></a>
+      </div>
+      <div class="reveal">
+        <CardRow label="Featured projects">
+          {featured.map((p) => <div role="listitem"><ProjectCard entry={p} /></div>)}
+          {slots.map((c) => <div role="listitem"><SlotCard category={c} /></div>)}
+        </CardRow>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow">Two fields, one toolkit</p>
+          <h2 class="display">Explore by area</h2>
+        </div>
+      </div>
+      <div class="areas">
+        {CATEGORIES.map((c) => (
+          <a class="area reveal" href={`/${c.SLUG}`}>
+            <span class="badge-icon"><Icon name={c.ICON} size={24} /></span>
+            <div>
+              <div class="cat" style="font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)">{c.EYEBROW}</div>
+              <h3>{c.TITLE}</h3>
+              <p>{c.DESCRIPTION}</p>
+              <div class="meta">
+                {count(c.SLUG) > 0
+                  ? <span class="pill">{count(c.SLUG)} {count(c.SLUG) === 1 ? "project" : "projects"}</span>
+                  : <span class="pill ghost">Coming soon</span>}
+              </div>
+            </div>
+            <span class="go"><Icon name="arrowRight" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="marquee-section" aria-label="Problem spaces">
+    <div class="marquee">
+      <div class="marquee-track">
+        {DOMAINS.map((d) => <span class="marquee-item">{d}</span>)}
+        {DOMAINS.map((d) => <span class="marquee-item" aria-hidden="true">{d}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow">Toolkit</p>
+          <h2 class="display">What I build with</h2>
+        </div>
+      </div>
+      <div class="toolkit">
+        {TOOLKIT.map((t) => (
+          <div class="tool reveal">
+            <h3><Icon name={t.ICON} /> {t.TITLE}</h3>
+            <div class="tags">{t.ITEMS.map((i) => <span class="chip">{i}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <p class="eyebrow">Let's talk</p>
+          <h2 class="display">Building something that needs to see?</h2>
+          <p>Computer vision for industry or health, or agent systems around your models: I'm happy to compare notes.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/contact">Get in touch <Icon name="arrowRight" size={17} /></a>
+          <a class="btn btn-outline" href={resumeHref} download={hasResumePdf ? "" : undefined}><Icon name="download" size={17} /> Resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </PageLayout>

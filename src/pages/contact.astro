@@ -1,0 +1,60 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Icon from "@components/Icon.astro";
+import { CONTACT, SITE, SOCIALS, INQUIRY_TYPES } from "@consts";
+import { resumeHref, hasResumePdf } from "@lib/site";
+
+const rows = [
+  ...(SITE.EMAIL ? [{ icon: "mail", label: "Email", value: SITE.EMAIL, href: `mailto:${SITE.EMAIL}` }] : []),
+  ...SOCIALS.filter((s) => s.HREF).map((s) => ({ icon: s.ICON, label: s.LABEL, value: s.HREF.replace(/^https?:\/\/(www\.)?/, ""), href: s.HREF })),
+  { icon: "pin", label: "Based in", value: `${SITE.LOCATION} · open to remote`, href: "" },
+];
+---
+
+<PageLayout title={CONTACT.TITLE} description={CONTACT.DESCRIPTION}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Get in touch</p>
+      <h1 class="display">Contact</h1>
+      <p class="lead">Roles, collaborations, research or a question about a project: tell me what you have in mind.</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap contact-grid">
+      <form class="panel reveal" data-inquiry data-email={SITE.EMAIL}>
+        <h2 class="display">Send an inquiry</h2>
+        <p class="field" style="margin:0 0 10px"><label id="type-label">What is it about?</label></p>
+        <div class="types" role="group" aria-labelledby="type-label">
+          {INQUIRY_TYPES.map((t) => (
+            <button type="button" class="type" data-type={t.LABEL} aria-pressed="false"><Icon name={t.ICON} /> {t.LABEL}</button>
+          ))}
+        </div>
+        <div class="two">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <button class="btn btn-primary" type="submit" disabled={!SITE.EMAIL}>Open in my email app <Icon name="arrowRight" size={17} /></button>
+        <p class="note">
+          {SITE.EMAIL
+            ? "This opens your own email app with the message filled in; nothing is sent automatically."
+            : "The email form goes live soon. Meanwhile, reach me through the links on this page."}
+        </p>
+      </form>
+      <div class="contact-rows reveal">
+        {rows.map((r) => r.href ? (
+          <a class="crow" href={r.href} target={r.href.startsWith("http") ? "_blank" : undefined} rel="noopener">
+            <span class="badge-icon"><Icon name={r.icon} size={18} /></span>
+            <span><small>{r.label}</small><b>{r.value}</b></span>
+          </a>
+        ) : (
+          <div class="crow"><span class="badge-icon"><Icon name={r.icon} size={18} /></span><span><small>{r.label}</small><b>{r.value}</b></span></div>
+        ))}
+        <a class="crow" href={resumeHref} download={hasResumePdf ? "" : undefined}>
+          <span class="badge-icon"><Icon name="file" size={18} /></span>
+          <span><small>Resume</small><b>{hasResumePdf ? "Download PDF" : "View resume"}</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</PageLayout>

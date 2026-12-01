@@ -1,0 +1,18 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Icon from "@components/Icon.astro";
+---
+
+<PageLayout title="Not found" description="This page does not exist.">
+  <section class="page-hero" style="min-height:60vh">
+    <div class="wrap">
+      <p class="eyebrow">Error 404 · no detections</p>
+      <h1 class="display">Nothing here</h1>
+      <p class="lead">The model looked everywhere and found zero objects on this page.</p>
+      <div class="hero-actions" style="margin-top:24px">
+        <a class="btn btn-primary" href="/">Back home <Icon name="arrowRight" size={17} /></a>
+        <a class="btn btn-outline" href="/projects">See projects</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>

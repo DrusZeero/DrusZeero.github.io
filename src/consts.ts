@@ -1,77 +1,164 @@
-import type { Site, Metadata, Socials, Category } from "@types";
+import type { Site, Metadata, Social, Category } from "@types";
 
-// TODO(Pedro): fill in EMAIL and the LinkedIn URL before going public.
+// ─────────────────────────────────────────────────────────────
+// Everything you normally edit lives in this file.
+// TODO(Pedro): EMAIL, LinkedIn URL, PHOTO, and the CV PDF.
+// ─────────────────────────────────────────────────────────────
+
 export const SITE: Site = {
   NAME: "Pedro Bandeira",
+  SHORT: "PEDRO",
   ROLE: "AI Engineer · Computer Vision",
+  LOCATION: "Portugal",
   EMAIL: "",
+  // Drop the PDF at public/cv/Pedro_Bandeira_CV.pdf and the Resume buttons start downloading it.
   CV_PATH: "/cv/Pedro_Bandeira_CV.pdf",
-  // Work-in-progress mode: tells search engines not to index the site. Set to false for v1.
+  // Put a photo (ideally transparent PNG) in public/images/ and set e.g. "/images/pedro.png".
+  // While empty, the About page shows a pose-estimation silhouette instead.
+  PHOTO: "",
+  // Work-in-progress mode: search engines are asked not to index the site. Set to false for v1.
   NOINDEX: true,
-  NUM_WORKS_ON_HOMEPAGE: 2,
-  NUM_PROJECTS_ON_HOMEPAGE: 4,
 };
 
 export const HOME: Metadata = {
-  TITLE: "Home",
+  TITLE: "Pedro Bandeira · AI Engineer",
   DESCRIPTION:
-    "Pedro Bandeira, AI engineer building computer vision systems for industry and biomedical engineering, and the agent systems around them.",
+    "AI engineer building computer vision systems for industry and biomedical engineering, and the agent systems around them.",
 };
-
-export const ABOUT: Metadata = {
-  TITLE: "About",
-  DESCRIPTION: "Background, focus areas and how I work.",
-};
-
-export const CV: Metadata = {
-  TITLE: "CV",
-  DESCRIPTION: "Experience, education and skills. Download the full CV as PDF.",
-};
-
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
   DESCRIPTION: "Case studies: the problem, the approach, the results and what went wrong.",
 };
+export const ABOUT: Metadata = {
+  TITLE: "About",
+  DESCRIPTION: "Biomedical engineer turned AI engineer: background, journey and how I work.",
+};
+export const CV: Metadata = {
+  TITLE: "Resume",
+  DESCRIPTION: "Experience, education and skills. Download the full resume as PDF.",
+};
+export const CONTACT: Metadata = {
+  TITLE: "Contact",
+  DESCRIPTION: "Opportunities, collaborations and research: get in touch.",
+};
 
-// The project "folders". Order here = order in the navigation and on the projects page.
-// Each key must match a folder name in src/content/projects/.
+export const HERO = {
+  EYEBROW: "Computer vision · Biomedical AI · AI agents",
+  SUMMARY:
+    "I build computer vision systems that leave the notebook and run on the line: automated inspection, additive manufacturing and 3D human pose for ergonomics and fatigue.",
+};
+
+// The "spec sheet" strip under the hero. Only real facts; swap in numbers when you have them.
+export const SPECS = [
+  { value: "End-to-end", label: "From data collection and annotation to ONNX on the line" },
+  { value: "Industry 4.0", label: "Visual inspection and additive manufacturing (SLA/SLS)" },
+  { value: "3D pose", label: "Monocular pose for ergonomics (RULA) and fatigue" },
+  { value: "Biomedical", label: "Engineer by training, FEUP · University of Porto" },
+];
+
+// Project sections. Order = order everywhere on the site.
+// Each SLUG must match a folder in src/content/projects/.
 export const CATEGORIES: Category[] = [
   {
     SLUG: "computer-vision",
-    NAV: "computer vision",
-    TITLE: "Computer Vision Projects",
-    DESCRIPTION:
-      "Industrial computer vision: automated inspection, production lines and additive manufacturing.",
+    NAV: "Computer Vision",
+    TITLE: "Computer Vision",
+    EYEBROW: "Industry 4.0",
+    DESCRIPTION: "Vision systems for production: automated inspection, process monitoring and additive manufacturing.",
+    ICON: "scan",
+    HUE: 228,
+    EXAMPLES: ["Defect detection on production lines", "Additive manufacturing quality", "Edge deployment with ONNX"],
   },
   {
     SLUG: "biomedical",
-    NAV: "biomedical",
-    TITLE: "Biomedical Projects",
-    DESCRIPTION:
-      "AI for biomedical engineering: medical imaging, pose and biomechanics, and biomedical signals.",
+    NAV: "Biomedical",
+    TITLE: "Biomedical AI",
+    EYEBROW: "Health & human motion",
+    DESCRIPTION: "AI for biomedical engineering: medical imaging, pose and biomechanics, and biomedical signals.",
+    ICON: "pulse",
+    HUE: 350,
+    EXAMPLES: ["3D pose and ergonomics", "Medical imaging", "ECG · EMG · EEG signals"],
   },
   {
     SLUG: "agents",
-    NAV: "agents",
+    NAV: "AI Agents",
     TITLE: "AI Agents",
-    DESCRIPTION:
-      "Multi-agent systems and autonomous loops that generate data, train and evaluate models.",
+    EYEBROW: "Autonomous systems",
+    DESCRIPTION: "Multi-agent pipelines and autonomous loops that generate data, train and evaluate models.",
+    ICON: "nodes",
+    HUE: 265,
+    EXAMPLES: ["Multi-agent research pipelines", "Train-evaluate loops", "Tooling for daily AI work"],
   },
   {
     SLUG: "academic",
-    NAV: "academic",
-    TITLE: "Academic Projects",
+    NAV: "Academic",
+    TITLE: "Academic",
+    EYEBROW: "University & research",
     DESCRIPTION: "University and research projects that do not fit the other sections.",
+    ICON: "cap",
+    HUE: 195,
+    EXAMPLES: ["Coursework projects", "Research work", "Publications"],
   },
 ];
 
-export const SOCIALS: Socials = [
-  {
-    NAME: "github",
-    HREF: "https://github.com/DrusZeero",
-  },
-  {
-    NAME: "linkedin",
-    HREF: "", // TODO(Pedro): https://www.linkedin.com/in/<your-handle>
-  },
+export const TOOLKIT = [
+  { TITLE: "Detection & vision", ICON: "scan", ITEMS: ["YOLO (Ultralytics)", "RT-DETR", "OpenCV"] },
+  { TITLE: "Pose & biomechanics", ICON: "pose", ITEMS: ["MediaPipe", "ViTPose", "MotionBERT", "RULA"] },
+  { TITLE: "ML engineering", ICON: "cpu", ITEMS: ["Python", "PyTorch", "ONNX", "Docker"] },
+  { TITLE: "Data", ICON: "layers", ITEMS: ["Roboflow", "CVAT", "Annotation pipelines", "MATLAB"] },
+];
+
+// Scrolling band on the home page.
+export const DOMAINS = [
+  "Automated visual inspection",
+  "Additive manufacturing · SLA/SLS",
+  "Monocular 3D pose",
+  "Ergonomics · RULA",
+  "Fatigue detection",
+  "Biomedical signals",
+  "Medical imaging",
+  "Multi-agent systems",
+  "Edge deployment · ONNX",
+];
+
+// About page: detection-style labels around the portrait (3 left, 3 right).
+export const PORTRAIT_LABELS = [
+  { TEXT: "biomedical_engineer", NOTE: "FEUP, University of Porto", SCORE: "0.99" },
+  { TEXT: "ai_engineer", NOTE: "Additive manufacturing at BBE", SCORE: "0.98" },
+  { TEXT: "vision_on_the_line", NOTE: "Inspection systems, end to end", SCORE: "0.97" },
+  { TEXT: "pose_3d", NOTE: "Ergonomics & fatigue research", SCORE: "0.96" },
+  { TEXT: "brazil_to_portugal", NOTE: "Manaus → Marinha Grande", SCORE: "0.95" },
+  { TEXT: "agent_builder", NOTE: "Designing multi-agent pipelines", SCORE: "0.94" },
+];
+
+export const PHILOSOPHY =
+  "A model is only finished when it runs where the problem lives: on the production line, or next to the person it is meant to help.";
+
+// About page timeline, oldest first. Leave WHEN empty if you have not added the date yet.
+export const TIMELINE = [
+  { WHEN: "", TITLE: "Biomedical Engineering", PLACE: "FEUP · University of Porto", TEXT: "Engineering for health: signals, imaging, biomechanics." },
+  { WHEN: "", TITLE: "Computer Vision Engineer", PLACE: "MCTech · Manaus, Brazil", TEXT: "Automated inspection on production lines, from requirements and data to ONNX deployment." },
+  { WHEN: "Oct 2026", TITLE: "AI Engineer", PLACE: "BBE Engineering · Marinha Grande", TEXT: "AI for additive manufacturing (SLA/SLS) in the BBE.AI project." },
+  { WHEN: "2027", TITLE: "MSc dissertation", PLACE: "FEUP", TEXT: "Monocular 3D pose for ergonomic assessment and early fatigue detection in industrial operators." },
+];
+
+export const COMPETENCIES = [
+  { TITLE: "Industrial vision", ICON: "scan", TEXT: "Inspection and process monitoring that survives real lighting, real parts and real cycle times." },
+  { TITLE: "Biomedical AI", ICON: "pulse", TEXT: "Human pose, biomechanics and biomedical data, with the engineering context behind them." },
+  { TITLE: "ML engineering", ICON: "cpu", TEXT: "Datasets, training, evaluation and deployment as one pipeline, not separate hand-offs." },
+  { TITLE: "AI agents", ICON: "nodes", TEXT: "Agents that automate research, data generation and model evaluation." },
+];
+
+export const SOCIALS: Social[] = [
+  { NAME: "github", LABEL: "GitHub", HREF: "https://github.com/DrusZeero", ICON: "github" },
+  { NAME: "linkedin", LABEL: "LinkedIn", HREF: "", ICON: "linkedin" }, // TODO(Pedro)
+];
+
+export const INQUIRY_TYPES = [
+  { LABEL: "Job opportunity", ICON: "briefcase" },
+  { LABEL: "Collaboration", ICON: "nodes" },
+  { LABEL: "Research", ICON: "cap" },
+  { LABEL: "Consulting", ICON: "cpu" },
+  { LABEL: "Speaking", ICON: "mic" },
+  { LABEL: "Other", ICON: "mail" },
 ];

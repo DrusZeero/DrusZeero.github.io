@@ -1,0 +1,13 @@
+---
+import Icon from "@components/Icon.astro";
+type Props = { label: string };
+const { label } = Astro.props;
+---
+
+<div class="row" data-row>
+  <button class="row-arrow prev" type="button" aria-label={`Scroll ${label} left`}><Icon name="arrowLeft" /></button>
+  <div class="row-track" role="list" aria-label={label}>
+    <slot />
+  </div>
+  <button class="row-arrow next" type="button" aria-label={`Scroll ${label} right`}><Icon name="arrowRight" /></button>
+</div>

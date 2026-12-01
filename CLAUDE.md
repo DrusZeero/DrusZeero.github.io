@@ -12,7 +12,12 @@ Audience: recruiters and engineers at foreign companies hiring remotely. All sit
 - Repo `DrusZeero.github.io`, published on GitHub Pages from `main` via `.github/workflows/deploy.yml`.
 - Until v1, the site is public but in work-in-progress mode: `SITE.NOINDEX = true` in `src/consts.ts` (noindex meta + robots Disallow). Set it to false for the v1 launch.
 - Placeholder work dates are hidden with `hideDates: true` in `src/content/work/*.md`.
-- Keep it simple: no new frameworks, no CMS. Visual changes go in Tailwind classes and `src/styles/global.css`.
+- Visual identity (2026-12-01): light pages only, one cobalt accent (#2f4bff) plus a signal-orange "annotation" colour (#ff5a36) for computer-vision marks (bounding boxes, keypoints, confidence labels). Fonts: Barlow Condensed (display, uppercase), Inter (body), JetBrains Mono (detection labels only). Inspired by a card-based portfolio prompt Pedro liked, made personal through the CV-annotation idea.
+- All design tokens are CSS variables at the top of `src/styles/global.css`; component styles live there too (plain CSS classes, not Tailwind utilities). Tailwind is kept only for the `prose` typography in case studies.
+- Content that changes often (hero text, spec strip, sections, toolkit, about labels, timeline, socials) lives in `src/consts.ts`. Pages read from it.
+- Empty sections show placeholder "Coming soon" cards; they disappear automatically once a section has a project.
+- Resume buttons download `public/cv/Pedro_Bandeira_CV.pdf` if it exists, else link to `/cv` (checked at build time).
+- Keep it simple: no new frameworks, no CMS.
 
 ## Rules
 - Never invent results, metrics, dates or employers. Leave a `TODO(Pedro)` instead.

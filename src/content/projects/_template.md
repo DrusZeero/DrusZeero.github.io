@@ -11,6 +11,8 @@ tags: ["PyTorch", "YOLO"]
 repoURL: ""               # optional
 demoURL: ""               # optional
 paperURL: ""              # optional
+# metric: { value: "98.7%", label: "defect recall" }               # optional, real numbers only
+# org: { short: "BBE", name: "BBE Engineering", color: "#0f4c81" }  # optional
 ---
 
 <!-- Put images next to this file and use: ![alt text](./image.jpg) -->

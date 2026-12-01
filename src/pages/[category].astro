@@ -1,8 +1,8 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
-import Container from "@components/Container.astro";
-import ArrowCard from "@components/ArrowCard.astro";
-import BackToPrev from "@components/BackToPrev.astro";
+import Icon from "@components/Icon.astro";
+import ProjectCard from "@components/ProjectCard.astro";
+import CoverArt from "@components/CoverArt.astro";
 import { CATEGORIES } from "@consts";
 import { getProjects, categoryOf } from "@lib/projects";
 import type { Category } from "@types";
@@ -13,27 +13,49 @@ export function getStaticPaths() {
 
 const { category } = Astro.props as { category: Category };
 const projects = (await getProjects()).filter((p) => categoryOf(p).SLUG === category.SLUG);
+const others = CATEGORIES.filter((c) => c.SLUG !== category.SLUG);
 ---
 
 <PageLayout title={category.TITLE} description={category.DESCRIPTION}>
-  <Container>
-    <div class="animate">
-      <BackToPrev href="/projects">All projects</BackToPrev>
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="crumb" href="/projects"><Icon name="arrowLeft" size={16} /> All projects</a>
+      <p class="eyebrow">{category.EYEBROW}</p>
+      <h1 class="display">{category.TITLE}</h1>
+      <p class="lead">{category.DESCRIPTION}</p>
     </div>
-    <div class="space-y-10 mt-10">
-      <div class="animate space-y-2">
-        <div class="text-2xl font-semibold text-black dark:text-white">{category.TITLE}</div>
-        <p>{category.DESCRIPTION}</p>
+  </section>
+  <section class="section tight">
+    <div class="wrap">
+      <div class="cover reveal" style="aspect-ratio:16/4;min-height:160px;margin-bottom:28px">
+        <CoverArt seed={category.SLUG} hue={category.HUE} icon={category.ICON} />
       </div>
       {projects.length ? (
-        <ul class="animate flex flex-col gap-4">
-          {projects.map((p) => (
-            <li><ArrowCard entry={p} /></li>
-          ))}
-        </ul>
+        <div class="grid-cards">
+          {projects.map((p) => <ProjectCard entry={p} showCategory={false} />)}
+        </div>
       ) : (
-        <p class="animate opacity-75">Projects in this section are on the way.</p>
+        <div class="empty reveal">
+          <span class="badge-icon" style="width:52px;height:52px"><Icon name={category.ICON} size={24} /></span>
+          <div>
+            <h3>Case studies on the way</h3>
+            <p style="margin:0">This section is being written up. Topics it will cover:</p>
+            <ul>{category.EXAMPLES.map((e) => <li>{e}</li>)}</ul>
+          </div>
+        </div>
       )}
+      <div class="head" style="margin:56px 0 18px">
+        <h2 class="display" style="font-size:34px">Other areas</h2>
+      </div>
+      <div class="areas">
+        {others.map((c) => (
+          <a class="area" href={`/${c.SLUG}`}>
+            <span class="badge-icon"><Icon name={c.ICON} size={24} /></span>
+            <div><h3>{c.TITLE}</h3><p>{c.DESCRIPTION}</p></div>
+            <span class="go"><Icon name="arrowRight" /></span>
+          </a>
+        ))}
+      </div>
     </div>
-  </Container>
+  </section>
 </PageLayout>

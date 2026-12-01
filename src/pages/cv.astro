@@ -1,80 +1,61 @@
 ---
 import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
-import Container from "@components/Container.astro";
+import Icon from "@components/Icon.astro";
 import { dateRange } from "@lib/utils";
-import { CV, SITE } from "@consts";
+import { CV, SITE, TOOLKIT } from "@consts";
+import { hasResumePdf } from "@lib/site";
 
-const collection = (await getCollection("work"))
-  .sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf());
-const work = await Promise.all(
-  collection.map(async (item) => {
-    const { Content } = await item.render();
-    return { ...item, Content };
-  })
-);
+const collection = (await getCollection("work")).sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf());
+const work = await Promise.all(collection.map(async (item) => ({ ...item, Content: (await item.render()).Content })));
 
 // TODO(Pedro): confirm degree names and years.
 const education = [
-  { school: "FEUP, University of Porto", degree: "MSc in Biomedical Engineering (in progress)", detail: "Dissertation: computer vision for ergonomic assessment and early fatigue detection in industrial operators." },
-];
-
-const skills = [
-  ["Computer vision", "YOLO (Ultralytics), RT-DETR, OpenCV, MediaPipe, ViTPose, MotionBERT"],
-  ["ML engineering", "Python, PyTorch, ONNX export, Docker"],
-  ["Data", "Roboflow, CVAT, dataset design and annotation"],
-  ["Other", "MATLAB"],
+  { school: "FEUP · University of Porto", degree: "MSc in Biomedical Engineering (in progress)", detail: "Dissertation: computer vision for ergonomic assessment and early fatigue detection in industrial operators." },
 ];
 ---
 
 <PageLayout title={CV.TITLE} description={CV.DESCRIPTION}>
-  <Container>
-    <div class="space-y-12">
-      <div class="animate flex flex-wrap gap-4 items-center justify-between">
-        <div class="text-2xl font-semibold text-black dark:text-white">CV</div>
-        <a href={SITE.CV_PATH} download class="px-4 py-2 rounded-lg border border-black/15 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/5 font-semibold transition-colors">
-          Download PDF
-        </a>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Experience & education</p>
+      <h1 class="display">Resume</h1>
+      <div class="hero-actions" style="margin-top:22px">
+        {hasResumePdf ? (
+          <a class="btn btn-primary" href={SITE.CV_PATH} download><Icon name="download" size={17} /> Download PDF</a>
+        ) : (
+          <span class="pill ghost" style="padding:10px 16px">PDF version coming soon</span>
+        )}
+        <a class="btn btn-outline" href="/contact">Contact me</a>
       </div>
-
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-black dark:text-white">Experience</h5>
-        <ul class="flex flex-col space-y-6">
-          {work.map((entry) => (
-            <li>
-              {!entry.data.hideDates && <div class="text-sm opacity-75">{dateRange(entry.data.dateStart, entry.data.dateEnd)}</div>}
-              <div class="font-semibold text-black dark:text-white">{entry.data.company}</div>
-              <div class="text-sm opacity-75">{entry.data.role}{entry.data.location && ` · ${entry.data.location}`}</div>
-              <article><entry.Content /></article>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-black dark:text-white">Education</h5>
-        <ul class="flex flex-col space-y-4">
-          {education.map((e) => (
-            <li>
-              <div class="font-semibold text-black dark:text-white">{e.degree}</div>
-              <div class="text-sm opacity-75">{e.school}</div>
-              <p class="text-sm">{e.detail}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-black dark:text-white">Skills</h5>
-        <dl class="grid gap-2 sm:grid-cols-[10rem_1fr]">
-          {skills.map(([k, v]) => (
-            <>
-              <dt class="font-semibold">{k}</dt>
-              <dd>{v}</dd>
-            </>
-          ))}
-        </dl>
-      </section>
     </div>
-  </Container>
+  </section>
+  <section class="section tight">
+    <div class="wrap cv-grid">
+      <div>
+        <h2 class="display" style="font-size:38px">Experience</h2>
+        {work.map((e) => (
+          <div class="cv-item reveal">
+            {!e.data.hideDates && <span class="when">{dateRange(e.data.dateStart, e.data.dateEnd)}</span>}
+            <h3>{e.data.role}</h3>
+            <div class="place">{e.data.company}{e.data.location && ` · ${e.data.location}`}</div>
+            <e.Content />
+          </div>
+        ))}
+        <h2 class="display" style="font-size:38px;margin-top:40px">Education</h2>
+        {education.map((e) => (
+          <div class="cv-item reveal">
+            <h3>{e.degree}</h3>
+            <div class="place">{e.school}</div>
+            <p>{e.detail}</p>
+          </div>
+        ))}
+      </div>
+      <aside style="display:grid;gap:16px;align-content:start">
+        {TOOLKIT.map((t) => (
+          <div class="tool reveal"><h3><Icon name={t.ICON} /> {t.TITLE}</h3><div class="tags">{t.ITEMS.map((i) => <span class="chip">{i}</span>)}</div></div>
+        ))}
+      </aside>
+    </div>
+  </section>
 </PageLayout>

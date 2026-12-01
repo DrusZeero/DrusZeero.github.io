@@ -1,39 +1,37 @@
 ---
-import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
-import { SITE, CATEGORIES } from "@consts";
+import Icon from "@components/Icon.astro";
+import Logo from "@components/Logo.astro";
+import { SITE } from "@consts";
+import { resumeHref, hasResumePdf } from "@lib/site";
 
 const links = [
-  { href: "/projects", label: "projects" },
-  { href: "/about", label: "about" },
-  { href: "/cv", label: "cv" },
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(href + "/") ||
+  (href === "/projects" && ["/computer-vision", "/biomedical", "/agents", "/academic"].includes(path));
 ---
 
-<header>
-  <Container>
-    <div class="flex flex-wrap gap-y-2 gap-x-6 justify-between">
-      <Link href="/" underline={false}>
-        <div class="font-semibold">
-          {SITE.NAME}
-        </div>
-      </Link>
-      <nav class="flex flex-wrap gap-1">
-        {links.map((l, i) => (
-          <>
-            {i > 0 && <span>/</span>}
-            <Link href={l.href}>{l.label}</Link>
-          </>
-        ))}
-      </nav>
-    </div>
-    <nav aria-label="Project sections" class="mt-2 flex flex-wrap gap-x-1 text-sm opacity-75">
-      {CATEGORIES.map((c, i) => (
-        <>
-          {i > 0 && <span>·</span>}
-          <Link href={`/${c.SLUG}`}>{c.NAV}</Link>
-        </>
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="logo" aria-label={`${SITE.NAME}, home`}>
+      <Logo />
+      <span class="logo-word">{SITE.SHORT}</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-menu>
+      <Icon name="menu" size={24} />
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {links.map((l) => (
+        <a class="link" href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
       ))}
+      <a class="btn btn-primary" href={resumeHref} download={hasResumePdf ? "" : undefined}>
+        <Icon name="download" size={17} /> Resume
+      </a>
     </nav>
-  </Container>
+  </div>
 </header>

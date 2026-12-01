@@ -9,12 +9,14 @@ Built with [Astro](https://astro.build) on top of the [Astro Nano](https://githu
 | --- | --- |
 | Home | `src/pages/index.astro` |
 | About | `src/pages/about.astro` |
-| CV (page + PDF download) | `src/pages/cv.astro`, PDF in `public/cv/` |
+| Resume (page + PDF download) | `src/pages/cv.astro`, PDF in `public/cv/` |
+| Contact (inquiry form + links) | `src/pages/contact.astro` |
 | All projects | `src/pages/projects/index.astro` |
 | One section per area | `src/pages/[category].astro` → `/computer-vision`, `/biomedical`, `/agents`, `/academic` |
 | One page per project | `src/pages/projects/[...slug].astro` |
 
-Site settings, sections and social links: `src/consts.ts`.
+Text, sections, toolkit, timeline, about labels and social links: `src/consts.ts`.
+Colours, fonts and component styles: `src/styles/global.css` (variables at the top).
 Work experience: `src/content/work/*.md`.
 
 ## Adding a project
@@ -48,7 +50,6 @@ npm run build    # type-check + static build into dist/
 - [ ] Real MCTech dates in `src/content/work/mctech.md`
 - [ ] Degree details in `src/pages/cv.astro`
 - [ ] At least 2 finished case studies (MCTech inspection, dissertation)
-- [ ] Photo for the About page (optional)
-- [ ] Favicon in `public/`
+- [ ] Photo for the About page: `public/images/`, then set `PHOTO` in `src/consts.ts`
 - [ ] Real MCTech dates, then remove `hideDates: true`
 - [ ] Set `NOINDEX: false` in `src/consts.ts` so search engines can index the site

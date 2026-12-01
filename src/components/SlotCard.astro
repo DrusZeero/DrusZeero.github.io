@@ -1,0 +1,23 @@
+---
+// Placeholder shown where a section has no projects yet.
+import Icon from "@components/Icon.astro";
+import type { Category } from "@types";
+
+type Props = { category: Category };
+const { category } = Astro.props;
+---
+
+<a href={`/${category.SLUG}`} class="card slot" data-cat={category.SLUG}>
+  <div class="card-top">
+    <span class="badge-icon"><Icon name={category.ICON} /></span>
+    <span class="pill ghost">Coming soon</span>
+  </div>
+  <div>
+    <div class="cat">{category.NAV}</div>
+    <h3>Case study in progress</h3>
+  </div>
+  <p class="sub">{category.DESCRIPTION}</p>
+  <div class="card-foot">
+    <span class="go">Open section <Icon name="arrowRight" size={16} /></span>
+  </div>
+</a>

@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Icon from "@components/Icon.astro";
+import { categoryOf, STATUS_LABEL } from "@lib/projects";
+
+type Props = { entry: CollectionEntry<"projects">; showCategory?: boolean };
+const { entry, showCategory = true } = Astro.props;
+const cat = categoryOf(entry);
+const d = entry.data;
+const status = STATUS_LABEL[d.status];
+---
+
+<a href={`/projects/${entry.slug}`} class="card" data-cat={cat.SLUG}>
+  <div class="card-top">
+    {d.org ? (
+      <span class="org-tile" style={`background:${d.org.color}`} title={d.org.name}>{d.org.short}</span>
+    ) : (
+      <span class="badge-icon"><Icon name={cat.ICON} /></span>
+    )}
+    <span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+      {d.featured && <span class="pill"><Icon name="star" size={12} /> Featured</span>}
+      {status && <span class="pill mark">{status}</span>}
+    </span>
+  </div>
+  <div>
+    {showCategory && <div class="cat">{cat.NAV}</div>}
+    <h3>{d.title}</h3>
+  </div>
+  {d.metric ? (
+    <div class="metric"><b>{d.metric.value}</b><span>{d.metric.label}</span></div>
+  ) : (
+    <p class="sub">{d.description}</p>
+  )}
+  {d.tags.length > 0 && <div class="tags">{d.tags.slice(0, 3).map((t) => <span class="chip">{t}</span>)}</div>}
+  <div class="card-foot">
+    <span class="go">Read case study <Icon name="arrowRight" size={16} /></span>
+    <span class="info-dot" aria-hidden="true"><Icon name="info" size={15} /></span>
+  </div>
+</a>

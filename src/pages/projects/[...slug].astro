@@ -1,71 +1,65 @@
 ---
 import { type CollectionEntry } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
-import Container from "@components/Container.astro";
-import FormattedDate from "@components/FormattedDate.astro";
-import { readingTime } from "@lib/utils";
-import BackToPrev from "@components/BackToPrev.astro";
-import Link from "@components/Link.astro";
+import Icon from "@components/Icon.astro";
+import CoverArt from "@components/CoverArt.astro";
 import { getProjects, categoryOf, STATUS_LABEL } from "@lib/projects";
 
 export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((project) => ({
-    params: { slug: project.slug },
-    props: project,
-  }));
+  return projects.map((project) => ({ params: { slug: project.slug }, props: project }));
 }
 type Props = CollectionEntry<"projects">;
 
 const project = Astro.props;
-const category = categoryOf(project);
-const status = STATUS_LABEL[project.data.status];
+const d = project.data;
+const cat = categoryOf(project);
+const status = STATUS_LABEL[d.status];
 const { Content } = await project.render();
 const links = [
-  ["demo", project.data.demoURL],
-  ["code", project.data.repoURL],
-  ["paper", project.data.paperURL],
+  ["Live demo", d.demoURL],
+  ["Source code", d.repoURL],
+  ["Paper", d.paperURL],
 ].filter(([, href]) => href) as [string, string][];
+const date = d.date.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
 ---
 
-<PageLayout title={project.data.title} description={project.data.description}>
-  <Container>
-    <div class="animate">
-      <BackToPrev href={`/${category.SLUG}`}>
-        Back to {category.NAV}
-      </BackToPrev>
-    </div>
-    <div class="space-y-1 my-10">
-      <div class="animate flex flex-wrap items-center gap-1.5 text-sm">
-        <FormattedDate date={project.data.date} />
-        &bull;
-        <span>{readingTime(project.body)}</span>
-        {status && <>&bull;<span>{status}</span></>}
+<PageLayout title={d.title} description={d.description}>
+  <section class="section" style="padding-top:28px">
+    <div class="wrap">
+      <a class="crumb" href={`/${cat.SLUG}`}><Icon name="arrowLeft" size={16} /> {cat.TITLE}</a>
+      <div class="cover">
+        <CoverArt seed={project.slug} hue={cat.HUE} icon={cat.ICON} />
+        <div class="cover-text">
+          {d.featured && <span class="pill"><Icon name="star" size={12} /> Featured</span>}
+          <h1>{d.title}</h1>
+        </div>
       </div>
-      <div class="animate text-2xl font-semibold text-black dark:text-white">
-        {project.data.title}
+      <div class="case-meta">
+        {d.org && <span class="org-tile" style={`background:${d.org.color};height:30px;min-width:30px;font-size:12px;border-radius:8px`}>{d.org.short}</span>}
+        {d.org && <span class="pill ghost">{d.org.name}</span>}
+        <span class="pill">{cat.NAV}</span>
+        <span class="pill ghost">{date}</span>
+        {status && <span class="pill mark">{status}</span>}
       </div>
-      <p class="animate">{project.data.description}</p>
-      {project.data.tags.length > 0 && (
-        <ul class="animate flex flex-wrap gap-2 pt-2 text-xs">
-          {project.data.tags.map((t) => (
-            <li class="px-2 py-0.5 rounded-full border border-black/15 dark:border-white/20">{t}</li>
-          ))}
-        </ul>
-      )}
-      {links.length > 0 && (
-        <nav class="animate flex gap-1 pt-2">
-          {links.map(([label, href], i) => (
-            <>
-              {i > 0 && <span>/</span>}
-              <Link href={href} external>{label}</Link>
-            </>
-          ))}
-        </nav>
-      )}
+      <p class="lead" style="margin:6px 0 0">{d.description}</p>
+      <div class="case-grid">
+        <article class="prose prose-case">
+          <Content />
+        </article>
+        <aside class="case-side">
+          {d.metric && <div class="metric"><b>{d.metric.value}</b><span>{d.metric.label}</span></div>}
+          {d.tags.length > 0 && (
+            <div class="side-box"><h4>Skills & topics</h4><div class="tags">{d.tags.map((t) => <span class="chip">{t}</span>)}</div></div>
+          )}
+          {links.length > 0 && (
+            <div class="side-box side-links"><h4>Links</h4>
+              {links.map(([label, href]) => <a href={href} target="_blank" rel="noopener">{label} <Icon name="external" size={16} /></a>)}
+            </div>
+          )}
+          <a class="btn btn-outline" href="/contact" style="justify-content:center">Ask me about this project</a>
+        </aside>
+      </div>
     </div>
-    <article class="animate">
-      <Content />
-    </article>
-  </Container>
+  </section>
 </PageLayout>

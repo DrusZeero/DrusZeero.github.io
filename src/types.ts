@@ -1,11 +1,12 @@
 export type Site = {
   NAME: string;
+  SHORT: string;
   ROLE: string;
+  LOCATION: string;
   EMAIL: string;
   CV_PATH: string;
+  PHOTO: string;
   NOINDEX: boolean;
-  NUM_WORKS_ON_HOMEPAGE: number;
-  NUM_PROJECTS_ON_HOMEPAGE: number;
 };
 
 export type Metadata = {
@@ -13,14 +14,22 @@ export type Metadata = {
   DESCRIPTION: string;
 };
 
-export type Socials = {
+export type Social = {
   NAME: string;
+  LABEL: string;
   HREF: string;
-}[];
+  ICON: string;
+};
+
+export type CategorySlug = "computer-vision" | "biomedical" | "agents" | "academic";
 
 export type Category = {
-  SLUG: "computer-vision" | "biomedical" | "agents" | "academic";
+  SLUG: CategorySlug;
   NAV: string;
   TITLE: string;
+  EYEBROW: string;
   DESCRIPTION: string;
+  ICON: string;
+  HUE: number;
+  EXAMPLES: string[];
 };

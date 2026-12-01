@@ -1,51 +1,116 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
-import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
-import { ABOUT, SITE } from "@consts";
+import Icon from "@components/Icon.astro";
+import Portrait from "@components/Portrait.astro";
+import { ABOUT, PORTRAIT_LABELS, PHILOSOPHY, TIMELINE, COMPETENCIES } from "@consts";
+import { resumeHref, hasResumePdf } from "@lib/site";
+
+const left = PORTRAIT_LABELS.slice(0, 3);
+const right = PORTRAIT_LABELS.slice(3, 6);
+// Leader lines: top curves down, middle straight, bottom curves up; mirrored on the right.
+const pathsL = ["M2 6 C40 6 60 22 86 46", "M2 6 C34 6 58 6 86 8", "M2 6 C40 6 60 -8 86 -30"];
+const pathsR = ["M88 6 C50 6 30 22 4 46", "M88 6 C56 6 32 6 4 8", "M88 6 C50 6 30 -8 4 -30"];
 ---
 
 <PageLayout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
-  <Container>
-    <div class="space-y-10">
-      <div class="animate text-2xl font-semibold text-black dark:text-white">About me</div>
-      <!-- TODO(Pedro): add a photo at public/images/pedro.jpg and uncomment the line below. -->
-      <!-- <img src="/images/pedro.jpg" alt="Pedro Bandeira" class="animate w-32 h-32 rounded-full object-cover" /> -->
-      <article class="animate space-y-4">
-        <p>
-          I'm Pedro Bandeira, a biomedical engineer from FEUP (University of Porto) working as an
-          AI engineer. I like the whole cycle of a vision system: understanding the process on the
-          floor, collecting and annotating data, training the model, writing the decision logic and
-          shipping it to run on real hardware.
-        </p>
-        <p>
-          Today I work on AI for additive manufacturing at BBE Engineering. Before that I built
-          automated inspection systems for production lines at MCTech in Manaus. My master's
-          dissertation uses monocular 3D pose estimation to assess ergonomics (RULA) and detect early
-          fatigue in industrial operators, right where my two fields meet.
-        </p>
-      </article>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 Z" fill="#ff5a36" />
+      </marker>
+    </defs>
+  </svg>
 
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-black dark:text-white">What I focus on</h5>
-        <ul class="list-disc pl-5 space-y-2">
-          <li><strong>Industrial AI:</strong> computer vision for inspection, processes and manufacturing, including additive manufacturing.</li>
-          <li><strong>Biomedical AI:</strong> medical imaging, human pose and biomechanics, and biomedical signals such as ECG, EMG and EEG.</li>
-          <li><strong>AI agents:</strong> multi-agent pipelines and autonomous loops that generate data, train and evaluate models.</li>
-        </ul>
-      </section>
-
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-black dark:text-white">Tools I use</h5>
-        <p>
-          Python, PyTorch, Ultralytics YOLO, RT-DETR, OpenCV, MediaPipe, ViTPose, MotionBERT,
-          Roboflow, CVAT, ONNX, Docker, MATLAB.
-        </p>
-      </section>
-
-      <p class="animate">
-        <Link href="/cv">See my CV</Link> / <Link href={SITE.CV_PATH} external>download PDF</Link>
-      </p>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">The journey</p>
+      <h1 class="display">About me</h1>
+      <p class="lead">Biomedical engineer by training, AI engineer by trade: I build vision systems for factories and for people.</p>
     </div>
-  </Container>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="band reveal">
+        <div class="band-top">
+          <h2 class="display band-head">Teaching machines to see people and processes.</h2>
+          <p class="band-caption"><b>&gt;</b> model.predict(frame)<br />6 detections · what a vision model would find in this picture</p>
+        </div>
+        <div class="portrait">
+          <div class="labels left">
+            {left.map((l, i) => (
+              <div class="det">
+                <span class="tag">{l.TEXT} <em>{l.SCORE}</em></span>
+                <p><span class="hl">{l.NOTE}</span></p>
+                <svg class="lead-line" viewBox="0 -40 90 100" aria-hidden="true"><path d={pathsL[i]} marker-end="url(#arrowhead)" /></svg>
+              </div>
+            ))}
+          </div>
+          <div class="portrait-photo"><Portrait /></div>
+          <div class="labels right">
+            {right.map((l, i) => (
+              <div class="det">
+                <span class="tag">{l.TEXT} <em>{l.SCORE}</em></span>
+                <p><span class="hl">{l.NOTE}</span></p>
+                <svg class="lead-line" viewBox="0 -40 90 100" aria-hidden="true"><path d={pathsR[i]} marker-end="url(#arrowhead)" /></svg>
+              </div>
+            ))}
+          </div>
+        </div>
+        <span class="band-badge"><Icon name="factory" size={16} /> INDUSTRY 4.0 × BIOMEDICAL</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:start">
+      <div class="reveal copy">
+        <p class="eyebrow">In short</p>
+        <p>I'm Pedro Bandeira, a biomedical engineer from FEUP (University of Porto) working as an AI engineer. I like the whole life of a vision system: understanding the process on the floor, collecting and annotating data, training the model, writing the decision logic and shipping it to run on real hardware.</p>
+        <p>Today I work on AI for additive manufacturing at BBE Engineering. Before that I built automated inspection systems for production lines at MCTech in Manaus. My master's dissertation uses monocular 3D pose estimation to assess ergonomics and detect early fatigue in industrial operators, right where my two fields meet.</p>
+      </div>
+      <div class="philosophy reveal">
+        <p class="eyebrow">Philosophy</p>
+        <p>{PHILOSOPHY}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="head reveal"><div><p class="eyebrow">Timeline</p><h2 class="display">How I got here</h2></div></div>
+      <div class="timeline">
+        {TIMELINE.map((t) => (
+          <div class="tl reveal">
+            <span class="dot"></span>
+            <div class="box">
+              {t.WHEN && <span class="when">{t.WHEN}</span>}
+              <h3>{t.TITLE}</h3>
+              <div class="place">{t.PLACE}</div>
+              <p>{t.TEXT}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="head reveal"><div><p class="eyebrow">What I bring</p><h2 class="display">Core competencies</h2></div></div>
+      <div class="competencies">
+        {COMPETENCIES.map((c) => (
+          <div class="comp reveal">
+            <span class="badge-icon"><Icon name={c.ICON} /></span>
+            <h3>{c.TITLE}</h3>
+            <p>{c.TEXT}</p>
+          </div>
+        ))}
+      </div>
+      <div class="hero-actions" style="margin-top:36px">
+        <a class="btn btn-primary" href={resumeHref} download={hasResumePdf ? "" : undefined}><Icon name="download" size={17} /> Download resume</a>
+        <a class="btn btn-outline" href="/projects">See projects</a>
+      </div>
+    </div>
+  </section>
 </PageLayout>
