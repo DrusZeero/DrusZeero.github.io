@@ -49,7 +49,7 @@ export const HERO = {
 
 // The "spec sheet" strip under the hero. Only real facts; swap in numbers when you have them.
 export const SPECS = [
-  { value: "End-to-end", label: "From data collection and annotation to ONNX on the line" },
+  { value: "End-to-end", label: "From data collection and annotation to deployment on the line" },
   { value: "Industry 4.0", label: "Visual inspection and additive manufacturing (SLA/SLS)" },
   { value: "3D pose", label: "Monocular pose for ergonomics (RULA) and fatigue" },
   { value: "Biomedical", label: "Bioengineering BSc and Biomedical Engineering MSc, University of Porto" },
@@ -66,7 +66,7 @@ export const CATEGORIES: Category[] = [
     DESCRIPTION: "Vision systems for production: automated inspection, process monitoring and additive manufacturing.",
     ICON: "scan",
     HUE: 228,
-    EXAMPLES: ["Defect detection on production lines", "Additive manufacturing quality", "Edge deployment with ONNX"],
+    EXAMPLES: ["Defect detection on production lines", "Additive manufacturing quality", "Edge deployment"],
   },
   {
     SLUG: "biomedical",
@@ -100,12 +100,16 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
+// Stack: only tools already used in a project or at work (a recruiter may ask about any of them).
 export const TOOLKIT = [
-  { TITLE: "Detection & vision", ICON: "scan", ITEMS: ["YOLO (Ultralytics)", "RT-DETR", "U-Net", "OpenCV"] },
-  { TITLE: "Pose & biomechanics", ICON: "pose", ITEMS: ["MediaPipe / BlazePose", "ViTPose", "MotionBERT", "RULA · OCRA"] },
-  { TITLE: "ML engineering", ICON: "cpu", ITEMS: ["Python", "PyTorch", "TensorFlow / Keras", "scikit-learn", "ONNX", "Docker"] },
-  { TITLE: "Data & tools", ICON: "layers", ITEMS: ["Roboflow", "CVAT", "SQL", "C++", "MATLAB", "LabVIEW"] },
+  { TITLE: "Computer vision", ICON: "scan", ITEMS: ["Ultralytics YOLO", "RT-DETR", "OpenCV"] },
+  { TITLE: "Pose & biomechanics", ICON: "pose", ITEMS: ["MediaPipe / BlazePose", "ViTPose", "MotionBERT", "RULA"] },
+  { TITLE: "Machine learning", ICON: "cpu", ITEMS: ["Python", "PyTorch", "TensorFlow / Keras", "scikit-learn", "XGBoost"] },
+  { TITLE: "Data & engineering", ICON: "layers", ITEMS: ["Roboflow", "CVAT", "SQL", "Docker", "Git (GitHub / GitLab)", "MATLAB", "C++", "Claude Code"] },
 ];
+
+// Tools being learned in current projects. Move an item into TOOLKIT once a project on the site shows it.
+export const LEARNING = ["ONNX", "MONAI", "nnU-Net", "MLflow", "Google Colab", "Claude Agent SDK", "MCP"];
 
 // Scrolling band on the home page.
 export const DOMAINS = [
@@ -117,7 +121,7 @@ export const DOMAINS = [
   "Biomedical signals",
   "Medical imaging",
   "Multi-agent systems",
-  "Edge deployment · ONNX",
+  "Edge deployment",
 ];
 
 // About page: detection-style labels around the portrait (3 left, 3 right).
@@ -137,7 +141,7 @@ export const PHILOSOPHY =
 export const TIMELINE = [
   { WHEN: "2019 – 2023", TITLE: "BSc Bioengineering", PLACE: "FEUP / ICBAS · University of Porto", TEXT: "Engineering for health: biology, signals, imaging and biomechanics." },
   { WHEN: "2024", TITLE: "MSc Biomedical Engineering", PLACE: "FEUP · University of Porto", TEXT: "Specialising in computer vision for health and industry." },
-  { WHEN: "Jul 2025", TITLE: "Computer Vision Engineer", PLACE: "MCTech Consultoria · Manaus, Brazil", TEXT: "End-to-end vision systems for automated inspection and production KPIs, deployed at the edge with ONNX." },
+  { WHEN: "Jul 2025", TITLE: "Computer Vision Engineer", PLACE: "MCTech Consultoria · Manaus, Brazil", TEXT: "End-to-end vision systems for automated inspection and production KPIs, deployed at the edge." },
   { WHEN: "Oct 2026", TITLE: "AI Engineer", PLACE: "BBE Engineering · Marinha Grande, Portugal", TEXT: "AI for additive manufacturing (SLA/SLS) in the BBE.AI project." },
   { WHEN: "Feb – Jul 2027", TITLE: "MSc dissertation", PLACE: "FEUP · University of Porto", TEXT: "Ergonomic assessment and fatigue risk of industrial operators from one camera: monocular 3D pose, an adapted RULA and a fatigue risk index." },
 ];

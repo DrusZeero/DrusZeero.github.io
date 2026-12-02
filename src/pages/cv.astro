@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Icon from "@components/Icon.astro";
 import { dateRange } from "@lib/utils";
-import { CV, SITE, TOOLKIT } from "@consts";
+import { CV, SITE, TOOLKIT, LEARNING } from "@consts";
 import { hasResumePdf } from "@lib/site";
 
 const collection = (await getCollection("work")).sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf());
@@ -60,6 +60,7 @@ const languages = [["Portuguese", "Native"], ["English", "Professional"]];
         {TOOLKIT.map((t) => (
           <div class="tool reveal"><h3><Icon name={t.ICON} /> {t.TITLE}</h3><div class="tags">{t.ITEMS.map((i) => <span class="chip">{i}</span>)}</div></div>
         ))}
+        <div class="tool reveal"><h3><Icon name="layers" /> Learning now</h3><div class="tags">{LEARNING.map((i) => <span class="chip chip-learning">{i}</span>)}</div></div>
       </aside>
     </div>
   </section>

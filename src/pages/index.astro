@@ -6,7 +6,7 @@ import ProjectCard from "@components/ProjectCard.astro";
 import SlotCard from "@components/SlotCard.astro";
 import CardRow from "@components/CardRow.astro";
 import DissertationSpotlight from "@components/DissertationSpotlight.astro";
-import { SITE, HOME, HERO, SPECS, CATEGORIES, TOOLKIT, DOMAINS, DISSERTATION } from "@consts";
+import { SITE, HOME, HERO, SPECS, CATEGORIES, TOOLKIT, LEARNING, DOMAINS, DISSERTATION } from "@consts";
 import { getProjects, categoryOf } from "@lib/projects";
 import { resumeHref, hasResumePdf } from "@lib/site";
 
@@ -108,7 +108,7 @@ const [first, ...rest] = SITE.NAME.toUpperCase().split(" ");
     <div class="wrap">
       <div class="head reveal">
         <div>
-          <p class="eyebrow">Toolkit</p>
+          <p class="eyebrow">Stack</p>
           <h2 class="display">What I build with</h2>
         </div>
       </div>
@@ -119,6 +119,10 @@ const [first, ...rest] = SITE.NAME.toUpperCase().split(" ");
             <div class="tags">{t.ITEMS.map((i) => <span class="chip">{i}</span>)}</div>
           </div>
         ))}
+      </div>
+      <div class="learning reveal">
+        <span class="learning-label"><span class="live-dot" aria-hidden="true"></span>Learning now</span>
+        <div class="tags">{LEARNING.map((i) => <span class="chip chip-learning">{i}</span>)}</div>
       </div>
     </div>
   </section>
