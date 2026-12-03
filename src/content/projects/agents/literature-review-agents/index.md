@@ -17,14 +17,15 @@ My dissertation sits between three fields: monocular 3D pose estimation, ergonom
 
 A pipeline of agents, each with one job and a clear hand-off:
 
-1. **Map the field:** collects candidates and draws a macro picture before any reading: subtopics, publication trends, the most cited work and clusters of related topics.
-2. **Screen:** checks each paper against written inclusion and exclusion criteria, and records the decision and the reason.
-3. **Extract:** fills a structured table for the included papers (task, method, dataset, metrics, results, limitations). Every number is checked against a quote from the paper before it is kept.
-4. **Synthesise by subtopic:** summarises strengths, limitations and open research gaps for each subtopic, as notes for me to read.
+1. **Map the field:** collects candidates and draws a macro picture before any reading: subtopics, publication trends, the most cited work and clusters of related topics. I use this map to refine the inclusion criteria.
+2. **Remove duplicates:** the same paper found in several sources is merged into one record.
+3. **Screen:** checks each paper against written inclusion and exclusion criteria, and records the decision and the reason. Peer review is recorded as a label, not used as a filter, so relevant preprints stay in and are marked as such.
+4. **Extract:** fills a structured table for the included papers (task, method, dataset, metrics, results, limitations). Every number comes with a supporting quote, and a deterministic script (not an AI model) checks that the quote is really in the paper before the number is kept.
+5. **Synthesise by subtopic:** summarises strengths, limitations and open research gaps for each subtopic, as notes for me to read.
 
 **Sources:** Semantic Scholar, OpenAlex and PubMed, served to the agents through my own MCP (Model Context Protocol) server, plus exports from Scopus and Web of Science. New sources can be added without changing the agents. The agents are built with the Claude Agent SDK.
 
-**Outputs:** the evidence table, the per-subtopic notes, and PRISMA counts (records found, screened, excluded with reasons, included), so the review method can be reported.
+**Outputs:** the evidence table, the list of excluded papers with reasons, the per-subtopic notes, and PRISMA counts (records found, screened, excluded with reasons, included), so the review method can be reported.
 
 **Ground rules:**
 
@@ -39,4 +40,4 @@ Agreement between the screening agent and my own decisions on a hand-labelled sa
 
 ## Status
 
-In progress since December 2026. First version targeted for mid-December, in use for the dissertation's state-of-the-art chapter until mid-January 2027.
+In progress since December 2026. First version targeted for mid-December, in use for the dissertation's state-of-the-art chapter until mid-January 2027. Planned after the first version: an agent that rates the methodological quality of each included study, and direct access to the Scopus API.
