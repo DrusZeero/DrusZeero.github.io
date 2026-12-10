@@ -5,7 +5,6 @@ date: "2026-12-07"
 period: "Dec 2026 – Feb 2027"
 status: "ongoing"
 tags: ["Medical imaging", "U-Net", "nnU-Net", "PyTorch", "MONAI", "AI agents"]
-figure: "nodule"
 ---
 
 *Personal project, built alone. This page shows the plan; results will be added as each phase is completed.*

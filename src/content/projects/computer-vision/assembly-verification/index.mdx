@@ -5,10 +5,7 @@ date: "2026-03-31"
 period: "Sep 2025 – Mar 2026"
 status: "closed"
 tags: ["YOLOv8", "Object detection", "Poka-yoke", "Time study", "Process mapping", "Roboflow", "OpenCV"]
-figure: "assembly"
 ---
-
-import CycleTimingFigure from "@components/CycleTimingFigure.astro";
 
 *Client work as a computer vision engineer, for an electronics manufacturer and an automotive supplier. Client names, images and code are withheld for confidentiality.*
 
@@ -36,11 +33,6 @@ A webcam above a laptop assembly bench. The system checks that every required st
 3. **Detection.** YOLOv8 trained per laptop model, comparing the nano, small and medium sizes.
 4. **Step logic on top of the detector.** A state machine per cycle, with regions of interest anchored to the detected laptop so they follow it on the bench. A step only counts after several consecutive frames (debounce). A hand covering the laptop does not end the cycle. Steps can happen in any order, and a cycle with a missing step is flagged and left out of the timing.
 5. **Output.** One JSON record per cycle, and a dashboard with the time of each sub-operation, planned against actual, and a per-cycle chart with the mean and control limits.
-
-<figure class="case-fig not-prose">
-  <CycleTimingFigure />
-  <figcaption>What the system records per cycle. Illustration only, not real data.</figcaption>
-</figure>
 
 Alerting the operator when a step is missed was designed but never implemented, so the poka-yoke reported missing steps without stopping the operator.
 
