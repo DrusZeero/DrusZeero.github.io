@@ -430,6 +430,7 @@ a.card:hover .card-foot .go .icon { transform: translateX(4px); }
 .cat-tag { background: hsl(var(--cat-h) 85% 95%); color: hsl(var(--cat-h) 70% 34%); }
 .cat-dot { width: 8px; height: 8px; border-radius: 50%; background: hsl(var(--cat-h) 75% 50%); }
 :root[data-theme="dark"] .cat-tag { background: hsl(var(--cat-h) 45% 17%); color: hsl(var(--cat-h) 85% 78%); }
+.area-rule { height: 1px; background: var(--line); margin: 0 0 32px; }
 .case-cover { margin: 0; border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); overflow: hidden; background: var(--card); }
 .case-cover img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
 .case-cover-fig { background: radial-gradient(60% 80% at 50% 40%, var(--glow-1), var(--card) 75%); padding: clamp(12px, 3vw, 28px); }

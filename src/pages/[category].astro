@@ -2,7 +2,6 @@
 import PageLayout from "@layouts/PageLayout.astro";
 import Icon from "@components/Icon.astro";
 import ProjectCard from "@components/ProjectCard.astro";
-import CoverArt from "@components/CoverArt.astro";
 import { CATEGORIES } from "@consts";
 import { getProjects, categoryOf } from "@lib/projects";
 import type { Category } from "@types";
@@ -17,19 +16,18 @@ const others = CATEGORIES.filter((c) => c.SLUG !== category.SLUG);
 ---
 
 <PageLayout title={category.TITLE} description={category.DESCRIPTION}>
-  <section class="page-hero">
+  <section class="section tight" style="padding-top:28px">
     <div class="wrap">
       <a class="crumb" href="/projects"><Icon name="arrowLeft" size={16} /> All projects</a>
-      <p class="eyebrow">{category.EYEBROW}</p>
-      <h1 class="display">{category.TITLE}</h1>
-      <p class="lead">{category.DESCRIPTION}</p>
-    </div>
-  </section>
-  <section class="section tight">
-    <div class="wrap">
-      <div class="cover reveal" style="aspect-ratio:16/4;min-height:160px;margin-bottom:28px">
-        <CoverArt seed={category.SLUG} hue={category.HUE} icon={category.ICON} />
-      </div>
+      <header class="case-head area-head">
+        <div class="case-meta">
+          <span class="pill cat-tag" style={`--cat-h:${category.HUE}`}><span class="cat-dot" aria-hidden="true"></span>{category.EYEBROW}</span>
+          {projects.length > 0 && <span class="pill ghost">{projects.length} {projects.length === 1 ? "project" : "projects"}</span>}
+        </div>
+        <h1 class="display case-title">{category.TITLE}</h1>
+        <p class="lead case-lead">{category.DESCRIPTION}</p>
+      </header>
+      <div class="area-rule" aria-hidden="true"></div>
       {projects.length ? (
         <>
           {[["ongoing", "On-going"], ["closed", "Closed"]].map(([st, label]) => {

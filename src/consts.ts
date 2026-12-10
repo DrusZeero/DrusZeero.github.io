@@ -8,7 +8,7 @@ export const SITE: Site = {
   NAME: "Pedro Bandeira",
   SHORT: "PEDRO",
   ROLE: "AI Engineer · Computer Vision",
-  LOCATION: "Portugal",
+  LOCATION: "Porto, Portugal and Manaus, Brazil",
   EMAIL: "pedrobandeirabme@outlook.com",
   // Drop the PDF at public/cv/Pedro_Bandeira_CV.pdf and the Resume buttons start downloading it.
   CV_PATH: "/cv/Pedro_Bandeira_CV.pdf",

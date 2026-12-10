@@ -1,6 +1,5 @@
 ---
 import Icon from "@components/Icon.astro";
-import Logo from "@components/Logo.astro";
 import { SITE, CATEGORIES, SOCIALS } from "@consts";
 import { resumeHref } from "@lib/site";
 
@@ -11,8 +10,8 @@ const socials = SOCIALS.filter((s) => s.HREF);
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="/" class="logo" aria-label="Home"><Logo /><span class="logo-word">{SITE.SHORT}</span></a>
-        <p class="muted" style="margin:14px 0 0;max-width:38ch">{SITE.ROLE}. Industry 4.0 and biomedical engineering, based in {SITE.LOCATION}.</p>
+        <a href="/" class="logo" aria-label="Home"><img class="logo-avatar" src="/images/pedro-avatar.webp" alt="" width="36" height="36" loading="lazy" /><span class="logo-word">{SITE.SHORT}</span></a>
+        <p class="muted" style="margin:14px 0 0;max-width:38ch">{SITE.ROLE}. Industry 4.0 and biomedical engineering, based in {SITE.LOCATION}. Open to remote.</p>
         <div class="socials">
           {socials.map((s) => (
             <a href={s.HREF} target="_blank" rel="noopener" aria-label={s.LABEL}><Icon name={s.ICON} size={18} /></a>
