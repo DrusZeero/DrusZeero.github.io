@@ -1,0 +1,103 @@
+---
+// Project illustration: vision-based assembly verification. A camera above the
+// bench, a detector, rules on top of the detections, and two outputs:
+// step completion and timing (case A) and clip OK/NOK (case B). Illustrative, no real data.
+const cards = [
+  { x: 210, title: "detect", note: "YOLOv8 per product" },
+  { x: 410, title: "rules", note: "ROIs · state machine" },
+];
+const cw = 160, cy = 90, ch = 120;
+const steps = [
+  { label: "step 1", ok: true, w: 34 },
+  { label: "step 2", ok: true, w: 22 },
+  { label: "step 3", ok: false, w: 0 },
+  { label: "step 4", ok: true, w: 28 },
+];
+const clips = Array.from({ length: 10 }, (_, i) => ({ cx: 628 + (i % 5) * 26, cy: 222 + Math.floor(i / 5) * 26, bad: i === 7 }));
+---
+
+<svg viewBox="0 0 770 300" role="img" aria-label="Diagram: a camera above the assembly bench feeds a detector; rules on top of the detections check each assembly step and its time, and check each clip for presence and colour (OK or NOK)">
+  <defs>
+    <radialGradient id="asmGlow" cx=".5" cy=".5" r=".6">
+      <stop offset="0" style="stop-color:var(--glow-1)" /><stop offset="1" style="stop-color:var(--glow-2)" stop-opacity="0" />
+    </radialGradient>
+    <marker id="asmArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10z" style="fill:var(--accent)" />
+    </marker>
+  </defs>
+  <ellipse cx="385" cy="150" rx="380" ry="150" fill="url(#asmGlow)" />
+
+  <!-- camera above the bench -->
+  <line x1="95" y1="34" x2="95" y2="52" stroke-width="3" class="fig-line" />
+  <rect x="73" y="52" width="44" height="28" rx="6" style="fill:var(--card)" stroke-width="2.5" class="fig-line" />
+  <circle cx="95" cy="66" r="7" style="fill:var(--card)" stroke-width="2.2" class="fig-line" />
+  <circle cx="95" cy="66" r="2.8" style="fill:var(--accent)" />
+  <path d="M86 82 L34 196 L156 196 L104 82 Z" style="fill:var(--accent)" fill-opacity=".08" />
+  <path d="M86 82 L34 196 M104 82 L156 196" stroke-width="1.4" stroke-dasharray="5 6" class="fig-line" opacity=".6" />
+  <rect x="22" y="196" width="146" height="16" rx="4" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+  <rect x="62" y="172" width="66" height="24" rx="4" style="fill:var(--tint)" stroke-width="2" class="fig-line" />
+  <circle cx="54" cy="186" r="8" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+  <text x="95" y="240" text-anchor="middle" class="fig-name">camera</text>
+  <text x="95" y="258" text-anchor="middle" class="fig-mono" style="fill:var(--muted);font-size:10px">above the bench</text>
+
+  <line x1="172" y1="150" x2={cards[0].x - 4} y2="150" stroke-width="2" class="fig-line" marker-end="url(#asmArrow)" />
+  <line x1={cards[0].x + cw} y1="150" x2={cards[1].x - 4} y2="150" stroke-width="2" class="fig-line" marker-end="url(#asmArrow)" />
+
+  <!-- detect and rules -->
+  {cards.map((c) => (
+    <g>
+      <rect x={c.x} y={cy} width={cw} height={ch} rx="12" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+      <text x={c.x + 16} y={cy + 28} class="fig-name">{c.title}</text>
+      <text x={c.x + 16} y={cy + 45} class="fig-mono" style="fill:var(--muted);font-size:10px">{c.note}</text>
+    </g>
+  ))}
+  <!-- detect: a frame with a detected hand -->
+  <rect x={cards[0].x + 16} y={cy + 56} width="128" height="50" rx="4" style="fill:var(--tint-2)" stroke-width="1.4" stroke-dasharray="4 4" class="fig-line" />
+  <rect x={cards[0].x + 70} y={cy + 72} width="62" height="26" rx="3" style="fill:var(--tint)" stroke-width="1.6" class="fig-line" />
+  <rect x={cards[0].x + 26} y={cy + 66} width="40" height="34" rx="3" class="pose-box" />
+  <rect x={cards[0].x + 26} y={cy + 52} width="40" height="14" rx="3" class="pose-tag" />
+  <text x={cards[0].x + 30} y={cy + 62.5} style="fill:#fff;font:600 9.5px var(--mono)">hand</text>
+  <!-- rules: a small state machine -->
+  {[0, 1, 2].map((i) => (
+    <g>
+      {i > 0 && <line x1={cards[1].x + 22 + (i - 1) * 50 + 13} y1={cy + 82} x2={cards[1].x + 22 + i * 50 - 3} y2={cy + 82} stroke-width="1.8" class="fig-line" marker-end="url(#asmArrow)" />}
+      <circle cx={cards[1].x + 30 + i * 50} cy={cy + 82} r="13" style={i === 2 ? "fill:var(--tint)" : "fill:var(--card)"} stroke-width="2" class="fig-line" />
+    </g>
+  ))}
+  <path d={`M${cards[1].x + 130} ${cy + 96} C ${cards[1].x + 120} ${cy + 116}, ${cards[1].x + 40} ${cy + 116}, ${cards[1].x + 30} ${cy + 98}`} stroke-width="1.4" stroke-dasharray="4 4" class="fig-line" marker-end="url(#asmArrow)" opacity=".7" />
+
+  <!-- outputs -->
+  <path d={`M${cards[1].x + cw} 150 H 586 V 80 H 600`} stroke-width="2" class="fig-line" marker-end="url(#asmArrow)" />
+  <path d={`M586 150 V 222 H 600`} stroke-width="2" class="fig-line" marker-end="url(#asmArrow)" />
+
+  <!-- case A: steps and times -->
+  <rect x="604" y="14" width="152" height="128" rx="12" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+  <text x="618" y="36" class="fig-mono" style="fill:var(--accent);font-size:10px">A · STEPS + TIMES</text>
+  {steps.map((s, i) => (
+    <g>
+      <text x="618" y={58 + i * 18} class="fig-mono" style="fill:var(--ink);font-size:10.5px">{s.label}</text>
+      {s.ok ? (
+        <>
+          <rect x="672" y={50 + i * 18} width={s.w} height="9" rx="2" style="fill:var(--accent)" fill-opacity=".75" />
+          <path d={`M${728} ${55 + i * 18} l3 3 6 -7`} fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--accent)" />
+        </>
+      ) : (
+        <>
+          <rect x="672" y={50 + i * 18} width="40" height="9" rx="2" fill="none" stroke-width="1.4" stroke-dasharray="3 3" style="stroke:var(--mark)" />
+          <path d={`M${728} ${51 + i * 18} l7 7 m0 -7 l-7 7`} fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--mark)" />
+        </>
+      )}
+    </g>
+  ))}
+  <text x="618" y="132" class="fig-mono" style="fill:var(--mark);font-size:10px">cycle incomplete</text>
+
+  <!-- case B: clips OK / NOK -->
+  <rect x="604" y="166" width="152" height="120" rx="12" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+  <text x="618" y="188" class="fig-mono" style="fill:var(--accent);font-size:10px">B · CLIP CHECK</text>
+  <rect x="614" y="208" width="132" height="54" rx="6" style="fill:var(--tint-2)" stroke-width="1.4" class="fig-line" />
+  {clips.map((c) => <circle cx={c.cx} cy={c.cy} r="7" style={c.bad ? "fill:var(--card);stroke:var(--mark)" : "fill:var(--accent);stroke:var(--accent)"} stroke-width="2" fill-opacity={c.bad ? 1 : 0.75} />)}
+  <rect x={clips[7].cx - 11} y={clips[7].cy - 11} width="22" height="22" rx="3" class="pose-box" />
+  <rect x="704" y="177" width="42" height="15" rx="3" class="pose-tag" />
+  <text x="713" y="188" style="fill:#fff;font:600 9.5px var(--mono)">NOK</text>
+  <text x="618" y="280" class="fig-mono" style="fill:var(--muted);font-size:10px">presence · colour</text>
+</svg>

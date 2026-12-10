@@ -8,6 +8,7 @@ import ErgoFigure from "@components/ErgoFigure.astro";
 import InspectionFigure from "@components/InspectionFigure.astro";
 import NoduleFigure from "@components/NoduleFigure.astro";
 import AgentsFigure from "@components/AgentsFigure.astro";
+import AssemblyFigure from "@components/AssemblyFigure.astro";
 import { getProjects, categoryOf, STATUS_LABEL } from "@lib/projects";
 
 export async function getStaticPaths() {
@@ -48,13 +49,14 @@ const date = d.period ?? String(d.date.getFullYear());
         <figure class="case-cover"><Image src={d.cover} alt={d.coverAlt ?? ""} widths={[640, 1100, 1600]} sizes="(max-width: 1200px) 100vw, 1120px" /></figure>
       )}
       {!d.cover && d.figure && (
-        <figure class:list={["case-cover case-cover-fig", { "fig-wide": d.figure === "ergo" }]} aria-hidden="true">
+        <figure class:list={["case-cover case-cover-fig", { "fig-wide": d.figure === "ergo", "fig-xl": d.figure === "assembly" }]} aria-hidden="true">
           <div>
             {d.figure === "pose" && <PoseFigure />}
             {d.figure === "ergo" && <ErgoFigure />}
             {d.figure === "inspection" && <InspectionFigure />}
             {d.figure === "nodule" && <NoduleFigure />}
             {d.figure === "agents" && <AgentsFigure />}
+            {d.figure === "assembly" && <AssemblyFigure />}
           </div>
         </figure>
       )}

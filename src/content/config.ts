@@ -36,7 +36,7 @@ const projects = defineCollection({
     // Picture under the title on the project page: an image next to index.md, or one of the site's illustrations.
     cover: image().optional(),
     coverAlt: z.string().optional(),
-    figure: z.enum(["pose", "ergo", "inspection", "nodule", "agents"]).optional(),
+    figure: z.enum(["pose", "ergo", "inspection", "nodule", "agents", "assembly"]).optional(),
     // Optional big number on the card, e.g. { value: "98.7%", label: "defect recall" }. Real numbers only.
     metric: z.object({ value: z.string(), label: z.string() }).optional(),
     // Optional organisation tile, e.g. { short: "BBE", name: "BBE Engineering", color: "#0f4c81" }.

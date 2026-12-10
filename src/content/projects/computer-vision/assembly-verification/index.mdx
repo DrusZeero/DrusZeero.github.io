@@ -1,0 +1,84 @@
+---
+title: "Vision-based assembly verification on production lines"
+description: "Two industrial systems that check manual assembly with a camera: step completion and timing, and part-level OK/NOK inspection."
+date: "2026-03-31"
+period: "Sep 2025 – Mar 2026"
+status: "closed"
+tags: ["YOLOv8", "Object detection", "Poka-yoke", "Time study", "Process mapping", "Roboflow", "OpenCV"]
+figure: "assembly"
+---
+
+import CycleTimingFigure from "@components/CycleTimingFigure.astro";
+
+*Client work as a computer vision engineer, for an electronics manufacturer and an automotive supplier. Client names, images and code are withheld for confidentiality.*
+
+## Problem
+
+In manual assembly, a skipped step or a wrong part is usually found further down the line, or by the customer. Step times are measured by hand, with a stopwatch, on a small sample of cycles. Both clients wanted the same thing from a camera above the workstation: know, for every cycle, whether the assembly was done right.
+
+## How the work was done
+
+The model was the smaller part of the job. Most of the work happened on the shop floor:
+
+- **Three to four months on site**, at least one visit a week: learning the workstations and the operation, mapping it into sub-operations, and choosing the critical station to start with.
+- **Data collected during normal production**, at the pace of the line: more than seven laptop models recorded.
+- **A faster annotation process for the team.** When I joined, images were labelled by hand in CVAT. I introduced model-assisted labelling in Roboflow, which cut a dataset from about 7 days to about 2. That made it possible to train proof-of-concept models in time for sales meetings.
+- **Technical assistant in client and sales meetings**, helping turn what the client asked for into something that could be built.
+
+## Approach
+
+### Case A: laptop assembly, step completion and timing
+
+A webcam above a laptop assembly bench. The system checks that every required step of each cycle was done, and measures how long each step took. This makes it a poka-yoke (an error-proofing check) as well as a time study.
+
+1. **Mapping.** From video, I split the station into sub-operations per laptop model. The first demo tracked eight; later versions tracked four that could be detected reliably.
+2. **Data and annotation.** Frames sampled from the recordings, four to five classes (hands, cables, board, laptop), and my own scripts to prepare frames and convert polygons to boxes.
+3. **Detection.** YOLOv8 trained per laptop model, comparing the nano, small and medium sizes.
+4. **Step logic on top of the detector.** A state machine per cycle, with regions of interest anchored to the detected laptop so they follow it on the bench. A step only counts after several consecutive frames (debounce). A hand covering the laptop does not end the cycle. Steps can happen in any order, and a cycle with a missing step is flagged and left out of the timing.
+5. **Output.** One JSON record per cycle, and a dashboard with the time of each sub-operation, planned against actual, and a per-cycle chart with the mean and control limits.
+
+<figure class="case-fig not-prose">
+  <CycleTimingFigure />
+  <figcaption>What the system records per cycle. Illustration only, not real data.</figcaption>
+</figure>
+
+Alerting the operator when a step is missed was designed but never implemented, so the poka-yoke reported missing steps without stopping the operator.
+
+### Case B: automotive part, clip presence and colour (OK/NOK)
+
+At an automotive workstation, the operator fits 12 to 20 clips of different colours onto a part. The system checks every position: is the clip there, and is it the right colour? The part gets an OK or NOK, and the layout is configured per part model.
+
+The first version used fixed regions per clip with colour thresholds (HSV). It failed with similar colours, such as white against light grey, and with changes in lighting, so the team moved to a trained detector.
+
+**My role.** This was a team project. I worked on image annotation, detector training and the code for the region and colour checks. The system was being installed on the line when I left the company, so I did not see the final roll-out.
+
+## Results
+
+Case A, on the line:
+
+- **Detector, laptop model A** (512 images, 4 classes): mAP50 0.98, mAP50-95 0.85. The nano model matched the medium one (0.86 against 0.85 mAP50-95) at 6 MB instead of 52 MB.
+- **Detector, laptop model B** (161 images, 5 classes): mAP50 0.93, mAP50-95 0.76, on a validation set of only 16 images.
+- **62 assembly cycles logged** on the line over one week in February 2026. Median cycle 38.5 s, from 9.5 to 116 s.
+- **Auto-annotation test:** a model trained on 200 hand-labelled images labelled 300 new ones, taking about 2 hours instead of about 1.5 days.
+
+Case B has no measured results I can report: it ran on the line in pilot form, and I left before it was evaluated.
+
+## What went wrong
+
+- **The step times were never checked against a stopwatch.** I measured the detector, but not the error of the times the system reported. For a time study, that is the first question anyone should ask.
+- **Fixed step order.** The first logic assumed the steps came in a fixed order and broke when an operator changed it. I rewrote it to accept any order.
+- **One model and one set of regions per product.** It does not scale: some of the recorded laptop models never got a model.
+- **Optimistic validation.** The validation sets were small and came from the same videos as the training data, so the mAP is probably higher than it would be on new footage.
+- **Outliers in the timing data.** Waits of up to 179 s and sub-operations of 0.9 s (false triggers). Mean ± 3 standard deviations on skewed data gave a negative lower limit on the dashboard.
+- **Lost data.** One collection was discarded because the product had two similar versions that were only noticed later, and access to the factory was delayed for days by paperwork.
+- **Colour thresholds in case B** broke with close colours and changing light, which cost time before the switch to a detector.
+- **No version control.** The code lived as copies of scripts. I now start every project in git.
+
+## What I'd do next
+
+- Measure the timing error against a manual stopwatch before anything else.
+- Train one detector shared across laptop models, with the step regions defined relative to the laptop.
+- Close the poka-yoke loop with an alert to the operator.
+- Evaluate the OK/NOK check with a confusion matrix on real parts, separating missing clips from wrong colours.
+- Use percentiles instead of mean ± 3σ for the control limits.
+- Automate the annotation loop further: it is the bottleneck in every new product, and the reason I want to build an annotation agent.
