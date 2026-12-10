@@ -1,7 +1,7 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
 import Icon from "@components/Icon.astro";
-import PoseFigure from "@components/PoseFigure.astro";
+import HeroCarousel from "@components/HeroCarousel.astro";
 import ProjectCard from "@components/ProjectCard.astro";
 import SlotCard from "@components/SlotCard.astro";
 import CardRow from "@components/CardRow.astro";
@@ -34,7 +34,7 @@ const [first, ...rest] = SITE.NAME.toUpperCase().split(" ");
           <a class="btn btn-outline" href="/contact">Contact me</a>
         </div>
       </div>
-      <div class="hero-figure"><PoseFigure /></div>
+      <HeroCarousel />
     </div>
     <a href="#work" class="scroll-cue" aria-label="Scroll to work"><Icon name="arrowDown" size={22} /></a>
   </section>

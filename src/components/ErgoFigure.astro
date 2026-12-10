@@ -61,23 +61,23 @@ const line = trace.map((s, i) => `${i ? "L" : "M"}${f(px(i))} ${f(py(s))}`).join
 <svg class="ergo" viewBox="0 0 480 440" role="img" aria-label="Illustration: an operator seated at a workbench, with the trunk, neck, upper arm and lower arm angles measured from one camera, and a chart of the ergonomic score over the shift">
   <defs>
     <radialGradient id="ergoGlow" cx=".35" cy=".5" r=".6">
-      <stop offset="0" stop-color="#dfe5ff" /><stop offset="1" stop-color="#eef1ff" stop-opacity="0" />
+      <stop offset="0" style="stop-color:var(--glow-1)" /><stop offset="1" style="stop-color:var(--glow-2)" stop-opacity="0" />
     </radialGradient>
   </defs>
   <ellipse cx="180" cy="250" rx="170" ry="190" fill="url(#ergoGlow)" />
 
   <!-- workbench, part and stool -->
-  <rect x="300" y="244" width="166" height="10" rx="3" fill="#c9d1f5" />
-  <line x1="316" y1="254" x2="316" y2="404" stroke="#c9d1f5" stroke-width="6" />
-  <line x1="450" y1="254" x2="450" y2="404" stroke="#c9d1f5" stroke-width="6" />
-  <rect x="318" y="226" width="34" height="18" rx="3" fill="#aab6ee" />
-  <rect x="112" y="304" width="84" height="9" rx="3" fill="#c9d1f5" />
-  <line x1="154" y1="313" x2="154" y2="396" stroke="#c9d1f5" stroke-width="6" />
-  <line x1="124" y1="404" x2="184" y2="404" stroke="#c9d1f5" stroke-width="6" stroke-linecap="round" />
-  <line x1="20" y1="408" x2="470" y2="408" stroke="#dfe4ff" stroke-width="2" />
+  <rect x="300" y="244" width="166" height="10" rx="3" style="fill:var(--line-hover)" />
+  <line x1="316" y1="254" x2="316" y2="404" style="stroke:var(--line-hover)" stroke-width="6" />
+  <line x1="450" y1="254" x2="450" y2="404" style="stroke:var(--line-hover)" stroke-width="6" />
+  <rect x="318" y="226" width="34" height="18" rx="3" style="fill:var(--accent)" opacity=".45" />
+  <rect x="112" y="304" width="84" height="9" rx="3" style="fill:var(--line-hover)" />
+  <line x1="154" y1="313" x2="154" y2="396" style="stroke:var(--line-hover)" stroke-width="6" />
+  <line x1="124" y1="404" x2="184" y2="404" style="stroke:var(--line-hover)" stroke-width="6" stroke-linecap="round" />
+  <line x1="20" y1="408" x2="470" y2="408" style="stroke:var(--line-accent)" stroke-width="2" />
 
   <!-- reference lines and angle arcs -->
-  {refs.map(([a, b]) => <line x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} stroke="#8a97c9" stroke-width="1.5" stroke-dasharray="4 5" />)}
+  {refs.map(([a, b]) => <line x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} style="stroke:var(--faint)" stroke-width="1.5" stroke-dasharray="4 5" />)}
   {angles.map((g) => <path d={arc(g.c, g.a1, g.a2, g.r)} fill="#ff5a36" opacity=".14" />)}
   {angles.map((g) => <path d={arcLine(g.c, g.a1, g.a2, g.r)} fill="none" stroke="#ff5a36" stroke-width="2" />)}
 
@@ -89,7 +89,7 @@ const line = trace.map((s, i) => `${i ? "L" : "M"}${f(px(i))} ${f(py(s))}`).join
   <!-- angle labels -->
   {angles.map((g) => (
     <g>
-      <rect x={g.lx - 4} y={g.ly - 14} width={g.label.length * 7.6 + 8} height="20" rx="4" fill="#fff" stroke="#ffd3c7" />
+      <rect x={g.lx - 4} y={g.ly - 14} width={g.label.length * 7.6 + 8} height="20" rx="4" style="fill:var(--card);stroke:var(--mark-tint)" />
       <text x={g.lx} y={g.ly} class="ergo-label">{g.label}</text>
     </g>
   ))}
@@ -101,13 +101,13 @@ const line = trace.map((s, i) => `${i ? "L" : "M"}${f(px(i))} ${f(py(s))}`).join
 
   <!-- score over the shift -->
   <g class="ergo-chart">
-    <rect x={cx0 - 14} y={cy0 - 40} width={cw + 28} height={ch + 66} rx="10" fill="#fff" stroke="#dfe4ff" />
+    <rect x={cx0 - 14} y={cy0 - 40} width={cw + 28} height={ch + 66} rx="10" style="fill:var(--card);stroke:var(--line-accent)" />
     <text x={cx0} y={cy0 - 20} class="ergo-chart-title">RULA score · shift</text>
     <rect x={cx0} y={py(7)} width={cw} height={py(5) - py(7)} fill="#ff5a36" opacity=".1" />
     <line x1={cx0} y1={py(5)} x2={cx0 + cw} y2={py(5)} stroke="#ff5a36" stroke-width="1" stroke-dasharray="3 4" />
     <text x={cx0 + 2} y={py(5) - 5} class="ergo-chart-note">score ≥ 5</text>
-    <path d={line} fill="none" stroke="#2f4bff" stroke-width="2.2" stroke-linejoin="round" />
-    <circle cx={f(px(trace.length - 1))} cy={f(py(trace[trace.length - 1]))} r="4" fill="#fff" stroke="#2f4bff" stroke-width="2" />
+    <path d={line} fill="none" style="stroke:var(--accent)" stroke-width="2.2" stroke-linejoin="round" />
+    <circle cx={f(px(trace.length - 1))} cy={f(py(trace[trace.length - 1]))} r="4" style="fill:var(--card);stroke:var(--accent)" stroke-width="2" />
     <text x={cx0} y={cy0 + ch + 18} class="ergo-chart-note">illustrative data</text>
   </g>
 </svg>

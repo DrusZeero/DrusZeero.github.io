@@ -5,6 +5,7 @@ date: "2026-12-02"
 period: "Dec 2026 – Jan 2027"
 status: "ongoing"
 tags: ["AI agents", "Claude Agent SDK", "MCP server", "Semantic Scholar", "OpenAlex", "PubMed", "PRISMA", "Python"]
+figure: "agents"
 ---
 
 *Personal project, built alone for my [MSc dissertation](/projects/biomedical/msc-dissertation-ergonomics). This page shows the plan; results will be added once the first version is in use.*

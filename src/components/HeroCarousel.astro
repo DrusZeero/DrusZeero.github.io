@@ -1,0 +1,43 @@
+---
+// Home hero: rotating illustrations of the main lines of work.
+// Each slide keeps the same "seen by a model" annotation style.
+import Icon from "@components/Icon.astro";
+import PoseFigure from "@components/PoseFigure.astro";
+import InspectionFigure from "@components/InspectionFigure.astro";
+import NoduleFigure from "@components/NoduleFigure.astro";
+import AgentsFigure from "@components/AgentsFigure.astro";
+
+const slides = [
+  { key: "pose", label: "3D pose · ergonomics", title: "MSc dissertation", href: "/projects/biomedical/msc-dissertation-ergonomics" },
+  { key: "inspection", label: "Industrial vision", title: "Automated inspection", href: "/computer-vision" },
+  { key: "nodule", label: "Medical imaging", title: "Lung nodule segmentation", href: "/projects/biomedical/lung-nodule-segmentation-unet" },
+  { key: "agents", label: "AI agents", title: "Literature review pipeline", href: "/projects/agents/literature-review-agents" },
+];
+---
+
+<div class="hero-figure hero-carousel" data-carousel aria-roledescription="carousel" aria-label="Areas of work">
+  <div class="slides">
+    {slides.map((s, i) => (
+      <div class:list={["slide", { "is-active": i === 0 }]} data-slide={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.title}`} aria-hidden={i === 0 ? undefined : "true"}>
+        {s.key === "pose" && <PoseFigure />}
+        {s.key === "inspection" && <InspectionFigure />}
+        {s.key === "nodule" && <NoduleFigure />}
+        {s.key === "agents" && <AgentsFigure />}
+      </div>
+    ))}
+  </div>
+  <div class="slide-bar">
+    <div class="slide-captions">
+      {slides.map((s, i) => (
+        <a class:list={["slide-caption", { "is-active": i === 0 }]} data-caption={i} href={s.href} tabindex={i === 0 ? undefined : "-1"}>
+          <small>{s.label}</small><b>{s.title} <Icon name="arrowRight" size={15} /></b>
+        </a>
+      ))}
+    </div>
+    <div class="slide-dots" role="group" aria-label="Choose a slide">
+      {slides.map((s, i) => (
+        <button type="button" class="slide-dot" data-dot={i} aria-label={`Show ${s.title}`} aria-pressed={i === 0 ? "true" : "false"}><span></span></button>
+      ))}
+    </div>
+  </div>
+</div>

@@ -7,7 +7,7 @@ import { resumeHref, hasResumePdf } from "@lib/site";
 const rows = [
   ...(SITE.EMAIL ? [{ icon: "mail", label: "Email", value: SITE.EMAIL, href: `mailto:${SITE.EMAIL}` }] : []),
   ...SOCIALS.filter((s) => s.HREF).map((s) => ({ icon: s.ICON, label: s.LABEL, value: s.HREF.replace(/^https?:\/\/(www\.)?/, ""), href: s.HREF })),
-  { icon: "pin", label: "Based in", value: `${SITE.LOCATION} · open to remote`, href: "" },
+  { icon: "pin", label: "Based in", value: "Porto, Portugal", extra: ["Manaus, Brazil", "Open to remote"], href: "" },
 ];
 ---
 
@@ -48,7 +48,7 @@ const rows = [
             <span><small>{r.label}</small><b>{r.value}</b></span>
           </a>
         ) : (
-          <div class="crow"><span class="badge-icon"><Icon name={r.icon} size={18} /></span><span><small>{r.label}</small><b>{r.value}</b></span></div>
+          <div class="crow"><span class="badge-icon"><Icon name={r.icon} size={18} /></span><span><small>{r.label}</small><b>{r.value}</b>{"extra" in r && r.extra?.map((x) => <b>{x}</b>)}</span></div>
         ))}
         <a class="crow" href={resumeHref} download={hasResumePdf ? "" : undefined}>
           <span class="badge-icon"><Icon name="file" size={18} /></span>

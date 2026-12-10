@@ -42,4 +42,8 @@ const { title, description, image } = Astro.props;
 <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<script is:inline>document.documentElement.classList.remove("no-js");</script>
+<script is:inline>
+  document.documentElement.classList.remove("no-js");
+  // Theme: the saved choice wins; the default is the light theme.
+  try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+</script>

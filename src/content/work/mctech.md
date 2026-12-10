@@ -3,7 +3,7 @@ company: "MCTech Consultoria"
 role: "Computer Vision Engineer"
 location: "Manaus, Brazil"
 dateStart: "2025-07-01"
-dateEnd: "2026" # TODO(Pedro): exact end month
+dateEnd: "2026-04-30"
 ---
 
 - Designed and deployed end-to-end computer vision solutions for process analysis and automated inspection, extracting production KPIs and improving operational quality.

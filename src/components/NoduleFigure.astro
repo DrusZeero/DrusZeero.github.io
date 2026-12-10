@@ -1,0 +1,47 @@
+---
+// Hero illustration: an axial CT slice with a lung nodule segmented and boxed.
+// Drawn shapes only (no patient data). Illustrative, not a result.
+---
+
+<svg viewBox="0 0 400 500" role="img" aria-label="Illustration: an axial CT slice of the chest with a lung nodule outlined by a segmentation mask and a bounding box">
+  <defs>
+    <radialGradient id="ctGlow" cx=".5" cy=".45" r=".6">
+      <stop offset="0" style="stop-color:var(--glow-1)" /><stop offset="1" style="stop-color:var(--glow-2)" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ctBody" cx=".5" cy=".5" r=".55">
+      <stop offset="0" stop-color="#5a5f6b" /><stop offset=".85" stop-color="#3d414b" /><stop offset="1" stop-color="#2a2d35" />
+    </radialGradient>
+    <radialGradient id="ctLung" cx=".5" cy=".45" r=".6">
+      <stop offset="0" stop-color="#20232b" /><stop offset="1" stop-color="#14161c" />
+    </radialGradient>
+    <radialGradient id="ctNod" cx=".45" cy=".4" r=".6">
+      <stop offset="0" stop-color="#e9ebef" /><stop offset="1" stop-color="#9da2ad" />
+    </radialGradient>
+    <clipPath id="ctClip"><circle cx="200" cy="236" r="160" /></clipPath>
+  </defs>
+  <ellipse cx="200" cy="250" rx="180" ry="215" fill="url(#ctGlow)" />
+
+  <circle cx="200" cy="236" r="164" fill="#0c0d11" />
+  <g clip-path="url(#ctClip)">
+    <ellipse cx="200" cy="244" rx="150" ry="118" fill="url(#ctBody)" />
+    <path d="M124 160 C 92 170 74 214 78 258 C 82 300 104 330 138 332 C 162 334 172 312 174 282 L 176 196 C 176 170 152 152 124 160 Z" fill="url(#ctLung)" />
+    <path d="M276 160 C 308 170 326 214 322 258 C 318 300 296 330 262 332 C 238 334 228 312 226 282 L 224 196 C 224 170 248 152 276 160 Z" fill="url(#ctLung)" />
+    <ellipse cx="200" cy="232" rx="20" ry="30" fill="#8a8f9a" />
+    <rect x="186" y="318" width="28" height="24" rx="8" fill="#c9ccd3" />
+    {[[110, 220], [130, 270], [100, 290], [150, 205], [290, 215], [270, 280], [300, 300], [252, 210]].map(([x, y]) => <circle cx={x} cy={y} r="2.4" fill="#6b707c" />)}
+    <circle cx="282" cy="246" r="11" fill="url(#ctNod)" />
+    <g class="ct-scan"><rect x="36" y="76" width="328" height="34" fill="#7088ff" opacity=".14" /></g>
+  </g>
+  <circle cx="200" cy="236" r="164" fill="none" stroke-width="2" class="fig-line" opacity=".5" />
+
+  <!-- segmentation mask and detection -->
+  <path class="seg-draw" d="M270 238 C 272 230 284 230 290 234 C 296 238 296 252 290 257 C 284 262 272 260 270 252 C 268 247 268 242 270 238 Z" fill="#ff5a36" fill-opacity=".28" stroke="#ff5a36" stroke-width="2" />
+  <rect x="258" y="222" width="48" height="48" rx="3" class="pose-box" />
+  <rect x="258" y="196" width="114" height="26" rx="4" class="pose-tag" />
+  <text x="267" y="214" class="pose-tag-text">nodule 0.93</text>
+  <line x1="282" y1="270" x2="282" y2="300" stroke-width="1.2" style="stroke:var(--mark)" stroke-dasharray="3 3" />
+  <line x1="306" y1="246" x2="336" y2="246" stroke-width="1.2" style="stroke:var(--mark)" stroke-dasharray="3 3" />
+
+  <rect x="250" y="440" width="130" height="20" rx="4" style="fill:var(--accent)" />
+  <text x="258" y="454" style="fill:var(--on-accent);font:600 11px var(--mono)">segmentation mask</text>
+</svg>

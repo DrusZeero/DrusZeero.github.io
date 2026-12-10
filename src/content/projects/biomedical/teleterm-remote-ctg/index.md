@@ -7,6 +7,8 @@ tags: ["Digital health", "Telemedicine", "Figma", "Scrum"]
 metric: { value: "4.5 / 5", label: "usefulness in user validation" }
 documents:
   - { label: "Final presentation", href: "/docs/teleterm/teleterm-final-presentation.pdf", note: "PDF, 27 slides" }
+cover: "./app-profiles.jpg"
+coverAlt: "Patient and clinician app profiles"
 ---
 
 *Master's course project, team of three. Design prototype in Figma; no code.*
@@ -22,7 +24,6 @@ From 36 weeks of pregnancy, women go to hospital for cardiotocography (CTG) to c
 - **Design:** two app profiles. The patient logs symptoms with automatic severity feedback, pairs the CTG device, runs exams and books teleconsultations. The clinician sees today's measurements, monitored exams pending feedback, patient records and chat.
 - **Process:** Scrum with four sprints, professors as product owners.
 
-![Patient and clinician app profiles](./app-profiles.jpg)
 
 ## Results
 

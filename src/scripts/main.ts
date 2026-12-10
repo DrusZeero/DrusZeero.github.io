@@ -10,6 +10,22 @@ menuBtn?.addEventListener("click", () => {
   menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 });
 
+// Theme toggle (light by default; the choice is saved)
+const themeBtn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+const syncThemeLabel = () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeBtn?.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  themeBtn?.setAttribute("aria-pressed", String(dark));
+};
+syncThemeLabel();
+themeBtn?.addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  if (dark) document.documentElement.dataset.theme = "dark";
+  else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+  syncThemeLabel();
+});
+
 // Reveal on scroll
 const reveals = document.querySelectorAll<HTMLElement>(".reveal");
 if (reduced || !("IntersectionObserver" in window)) {
@@ -45,6 +61,27 @@ if (particles && !reduced) {
     particles.appendChild(s);
   }
 }
+
+// Hero carousel: rotates every few seconds, pauses on hover or focus.
+document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+  const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
+  const captions = [...root.querySelectorAll<HTMLElement>("[data-caption]")];
+  const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-dot]")];
+  let current = 0;
+  let paused = false;
+  const show = (n: number) => {
+    current = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => { s.classList.toggle("is-active", i === current); s.toggleAttribute("aria-hidden", i !== current); });
+    captions.forEach((c, i) => { c.classList.toggle("is-active", i === current); c.tabIndex = i === current ? 0 : -1; });
+    dots.forEach((d, i) => d.setAttribute("aria-pressed", String(i === current)));
+  };
+  dots.forEach((d, i) => d.addEventListener("click", () => show(i)));
+  root.addEventListener("mouseenter", () => (paused = true));
+  root.addEventListener("mouseleave", () => (paused = false));
+  root.addEventListener("focusin", () => (paused = true));
+  root.addEventListener("focusout", () => (paused = false));
+  if (!reduced) setInterval(() => { if (!paused && !document.hidden) show(current + 1); }, 5500);
+});
 
 // Horizontal card rows
 document.querySelectorAll<HTMLElement>("[data-row]").forEach((row) => {

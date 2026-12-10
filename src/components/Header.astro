@@ -1,6 +1,5 @@
 ---
 import Icon from "@components/Icon.astro";
-import Logo from "@components/Logo.astro";
 import { SITE } from "@consts";
 import { resumeHref, hasResumePdf } from "@lib/site";
 
@@ -19,12 +18,17 @@ const isCurrent = (href: string) =>
 <header class="site-header">
   <div class="wrap">
     <a href="/" class="logo" aria-label={`${SITE.NAME}, home`}>
-      <Logo />
+      <img class="logo-avatar" src="/images/pedro-avatar.webp" alt="" width="36" height="36" />
       <span class="logo-word">{SITE.SHORT}</span>
     </a>
+    <div class="header-tools">
+    <button class="theme-btn" type="button" aria-label="Switch to dark mode" data-theme-toggle>
+      <span class="i-moon"><Icon name="moon" size={18} /></span><span class="i-sun"><Icon name="sun" size={18} /></span>
+    </button>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-menu>
       <Icon name="menu" size={24} />
     </button>
+    </div>
     <nav class="nav" id="site-nav" aria-label="Main">
       {links.map((l) => (
         <a class="link" href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>

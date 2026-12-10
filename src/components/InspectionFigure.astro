@@ -1,0 +1,68 @@
+---
+// Hero illustration: inline visual inspection. A camera above a conveyor,
+// parts passing under it, one defect boxed. Illustrative, not a result.
+const parts = [62, 168, 274];
+---
+
+<svg viewBox="0 0 400 500" role="img" aria-label="Illustration: a camera above a conveyor inspects parts and flags a defect with a bounding box">
+  <defs>
+    <radialGradient id="inspGlow" cx=".5" cy=".45" r=".6">
+      <stop offset="0" style="stop-color:var(--glow-1)" /><stop offset="1" style="stop-color:var(--glow-2)" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="inspFov" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--accent)" stop-opacity=".16" />
+      <stop offset="1" style="stop-color:var(--accent)" stop-opacity=".02" />
+    </linearGradient>
+    <linearGradient id="inspScan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" style="stop-color:var(--accent)" stop-opacity="0" />
+      <stop offset=".5" style="stop-color:var(--accent)" stop-opacity=".22" />
+      <stop offset="1" style="stop-color:var(--accent)" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="inspBelt"><rect x="20" y="300" width="360" height="74" rx="8" /></clipPath>
+  </defs>
+  <ellipse cx="200" cy="260" rx="175" ry="215" fill="url(#inspGlow)" />
+
+  <!-- camera and field of view -->
+  <rect x="172" y="64" width="56" height="34" rx="7" style="fill:var(--card)" stroke-width="2.5" class="fig-line" />
+  <circle cx="200" cy="81" r="9" style="fill:var(--card)" stroke-width="2.5" class="fig-line" />
+  <circle cx="200" cy="81" r="3.5" style="fill:var(--accent)" />
+  <line x1="200" y1="40" x2="200" y2="64" stroke-width="3" class="fig-line" />
+  <path d="M188 100 L60 300 L340 300 L212 100 Z" fill="url(#inspFov)" />
+  <path d="M188 100 L60 300 M212 100 L340 300" stroke-width="1.5" stroke-dasharray="5 6" class="fig-line" opacity=".6" />
+
+  <!-- conveyor -->
+  <rect x="20" y="300" width="360" height="74" rx="8" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+  <g clip-path="url(#inspBelt)">
+    <g class="belt-ticks">
+      {Array.from({ length: 22 }, (_, i) => <line x1={i * 20} y1="364" x2={i * 20 + 8} y2="364" stroke-width="2" class="fig-line" opacity=".35" />)}
+    </g>
+  </g>
+  {[44, 356].map((x) => <circle cx={x} cy="392" r="14" style="fill:var(--card)" stroke-width="2.5" class="fig-line" />)}
+  <line x1="44" y1="406" x2="356" y2="406" stroke-width="2.5" class="fig-line" />
+
+  <!-- parts -->
+  {parts.map((x) => (
+    <g>
+      <rect x={x} y="316" width="64" height="40" rx="6" style="fill:var(--tint)" stroke-width="2.5" class="fig-line" />
+      <circle cx={x + 18} cy="336" r="6" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+      <circle cx={x + 46} cy="336" r="6" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+    </g>
+  ))}
+  <path d="M190 322 l6 9 -5 6 7 10" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--mark)" />
+
+  <!-- scan sweep -->
+  <g class="insp-scan"><rect x="40" y="306" width="60" height="62" fill="url(#inspScan)" /></g>
+
+  <!-- detections -->
+  <rect x="56" y="310" width="76" height="52" rx="4" fill="none" stroke-width="1.8" stroke-dasharray="5 4" class="fig-line" />
+  <rect x="268" y="310" width="76" height="52" rx="4" fill="none" stroke-width="1.8" stroke-dasharray="5 4" class="fig-line" />
+  <text x="60" y="302" class="fig-mono" style="fill:var(--accent)">ok 0.99</text>
+  <text x="272" y="302" class="fig-mono" style="fill:var(--accent)">ok 0.98</text>
+  <rect x="160" y="308" width="80" height="56" rx="4" class="pose-box" />
+  <rect x="160" y="250" width="114" height="26" rx="4" class="pose-tag" />
+  <text x="169" y="268" class="pose-tag-text">defect 0.94</text>
+  <line x1="200" y1="276" x2="200" y2="308" stroke-width="1.5" style="stroke:var(--mark)" />
+
+  <rect x="248" y="440" width="132" height="20" rx="4" style="fill:var(--accent)" />
+  <text x="256" y="454" style="fill:var(--on-accent);font:600 11px var(--mono)">inline inspection</text>
+</svg>

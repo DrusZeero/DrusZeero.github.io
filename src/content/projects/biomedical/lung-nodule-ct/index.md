@@ -8,6 +8,8 @@ metric: { value: "0.82", label: "F1-score on the test set (malignancy)" }
 documents:
   - { label: "Project report", href: "/docs/lung-nodule-ct/lung-nodule-ct-report.pdf", note: "PDF, 2 pages" }
   - { label: "Final presentation", href: "/docs/lung-nodule-ct/lung-nodule-ct-slides.pdf", note: "PDF, 20 slides" }
+cover: "./segmentation-examples.png"
+coverAlt: "CT slice, segmentation mask and masked slice for a training and a test example"
 ---
 
 *University project (Bioengineering BSc, FEUP), team of four. Written in MATLAB.* I am now rebuilding it with deep learning: [Lung nodule segmentation with U-Net](/projects/biomedical/lung-nodule-segmentation-unet).
@@ -26,7 +28,6 @@ Lung cancer is the leading cause of cancer death worldwide, and benign and malig
 
 **Classification.** Four hand-crafted features per nodule: two for shape (area, circularity) and two for texture (mean intensity, Shannon entropy). A pruned decision tree with cross-validation classified each nodule as benign or malignant.
 
-![CT slice, segmentation mask and masked slice for a training and a test example](./segmentation-examples.png)
 
 ## Results
 

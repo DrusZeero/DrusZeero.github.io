@@ -1,0 +1,66 @@
+---
+// Hero illustration: a multi-agent pipeline. Papers flow through four agents
+// (search, screen, extract, synthesise) into an evidence table. Illustrative.
+const steps = [
+  { y: 112, label: "search", note: "Semantic Scholar · OpenAlex" },
+  { y: 196, label: "screen", note: "criteria → keep / drop" },
+  { y: 280, label: "extract", note: "quote-verified metrics" },
+  { y: 364, label: "synthesise", note: "gaps by subtopic" },
+];
+const x = 40, w = 216, h = 50;
+---
+
+<svg viewBox="0 0 400 500" role="img" aria-label="Illustration: a pipeline of four AI agents (search, screen, extract, synthesise) passing papers into an evidence table">
+  <defs>
+    <radialGradient id="agGlow" cx=".45" cy=".45" r=".6">
+      <stop offset="0" style="stop-color:var(--glow-1)" /><stop offset="1" style="stop-color:var(--glow-2)" stop-opacity="0" />
+    </radialGradient>
+    <marker id="agArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10z" style="fill:var(--accent)" />
+    </marker>
+  </defs>
+  <ellipse cx="190" cy="250" rx="180" ry="220" fill="url(#agGlow)" />
+
+  <!-- papers in -->
+  {[0, 1, 2].map((i) => (
+    <g transform={`translate(${126 + i * 12} ${34 + i * 6})`}>
+      <rect width="34" height="42" rx="3" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+      <path d="M7 11h20M7 18h20M7 25h14" stroke-width="1.6" class="fig-line" opacity=".6" />
+    </g>
+  ))}
+  <line x1={x + w / 2} y1="88" x2={x + w / 2} y2={steps[0].y - 2} stroke-width="2" class="fig-line" marker-end="url(#agArrow)" />
+
+  <!-- agents -->
+  {steps.map((s, i) => (
+    <g>
+      {i > 0 && <line x1={x + w / 2} y1={steps[i - 1].y + h} x2={x + w / 2} y2={s.y - 2} stroke-width="2" class="fig-line" marker-end="url(#agArrow)" />}
+      <rect x={x} y={s.y} width={w} height={h} rx="10" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+      <circle cx={x + 24} cy={s.y + h / 2} r="11" style="fill:var(--tint)" />
+      <circle cx={x + 24} cy={s.y + h / 2} r="4" style="fill:var(--accent)" />
+      <text x={x + 44} y={s.y + 22} class="fig-name">{s.label}</text>
+      <text x={x + 44} y={s.y + 38} class="fig-mono" style="fill:var(--muted);font-size:10px">{s.note}</text>
+    </g>
+  ))}
+
+  <!-- tokens flowing down the pipeline -->
+  {[0, 1, 2].map((i) => <circle cx={x + w / 2} cy="90" r="4.5" class="ag-token" style={`fill:var(--mark);animation-delay:${i * 1.6}s`} />)}
+
+  <!-- the agent being "detected" -->
+  <rect x={x - 8} y={steps[1].y - 8} width={w + 16} height={h + 16} rx="6" class="pose-box" />
+  <rect x={x - 8} y={steps[1].y - 34} width="118" height="26" rx="4" class="pose-tag" />
+  <text x={x + 1} y={steps[1].y - 16} class="pose-tag-text">agent · keep</text>
+
+  <!-- human check -->
+  <path d={`M${x + w + 8} ${steps[1].y + h / 2} H 296 V ${steps[2].y + h / 2} H ${x + w + 8}`} fill="none" stroke-width="1.5" stroke-dasharray="4 5" class="fig-line" opacity=".7" />
+  <circle cx="296" cy={(steps[1].y + steps[2].y + h) / 2} r="15" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+  <path d={`M289 ${(steps[1].y + steps[2].y + h) / 2} l5 5 9 -10`} fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--accent)" />
+  <text x="316" y={(steps[1].y + steps[2].y + h) / 2 + 4} class="fig-mono" style="fill:var(--muted);font-size:10px">human</text>
+  <text x="316" y={(steps[1].y + steps[2].y + h) / 2 + 17} class="fig-mono" style="fill:var(--muted);font-size:10px">check</text>
+
+  <!-- evidence table out -->
+  <line x1={x + w / 2} y1={steps[3].y + h} x2={x + w / 2} y2="430" stroke-width="2" class="fig-line" marker-end="url(#agArrow)" />
+  <rect x={x + 30} y="432" width={w - 60} height="40" rx="4" style="fill:var(--card)" stroke-width="2" class="fig-line" />
+  <path d={`M${x + 30} 445 H ${x + w - 30} M${x + 30} 458 H ${x + w - 30} M${x + 70} 432 V 472 M${x + 105} 432 V 472`} stroke-width="1.3" class="fig-line" opacity=".6" />
+  <rect x="258" y="452" width="122" height="20" rx="4" style="fill:var(--accent)" />
+  <text x="266" y="466" style="fill:var(--on-accent);font:600 11px var(--mono)">evidence table</text>
+</svg>

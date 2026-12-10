@@ -141,9 +141,9 @@ export const PHILOSOPHY =
 export const TIMELINE = [
   { WHEN: "2019 – 2023", TITLE: "BSc Bioengineering", PLACE: "FEUP / ICBAS · University of Porto", TEXT: "Engineering for health: biology, signals, imaging and biomechanics." },
   { WHEN: "2024", TITLE: "MSc Biomedical Engineering", PLACE: "FEUP · University of Porto", TEXT: "Specialising in computer vision for health and industry." },
-  { WHEN: "Jul 2025", TITLE: "Computer Vision Engineer", PLACE: "MCTech Consultoria · Manaus, Brazil", TEXT: "End-to-end vision systems for automated inspection and production KPIs, deployed at the edge." },
-  { WHEN: "Oct 2026", TITLE: "AI Engineer", PLACE: "BBE Engineering · Marinha Grande, Portugal", TEXT: "AI for additive manufacturing (SLA/SLS) in the BBE.AI project." },
-  { WHEN: "Feb – Jul 2027", TITLE: "MSc dissertation", PLACE: "FEUP · University of Porto", TEXT: "Ergonomic assessment and fatigue risk of industrial operators from one camera: monocular 3D pose, an adapted RULA and a fatigue risk index." },
+  { WHEN: "Jul 2025 – Apr 2026", TITLE: "Computer Vision Engineer", PLACE: "MCTech Consultoria · Manaus, Brazil", TEXT: "End-to-end vision systems for automated inspection and production KPIs, deployed at the edge." },
+  { WHEN: "Oct 2026 – Present", TITLE: "AI Engineer", PLACE: "BBE Engineering · Marinha Grande, Portugal", TEXT: "AI for additive manufacturing (SLA/SLS) in the BBE.AI project." },
+  { WHEN: "Oct 2026 – Jul 2027", TITLE: "MSc dissertation", PLACE: "FEUP · University of Porto", TEXT: "Ergonomic assessment and fatigue risk of industrial operators from one camera: monocular 3D pose, an adapted RULA and a fatigue risk index." },
 ];
 
 // Home page spotlight for the MSc dissertation. The full write-up is the case study at SLUG.
@@ -152,7 +152,7 @@ export const TIMELINE = [
 export const DISSERTATION = {
   SLUG: "biomedical/msc-dissertation-ergonomics",
   EYEBROW: "MSc dissertation · FEUP",
-  PERIOD: "Feb – Jul 2027",
+  PERIOD: "Oct 2026 – Jul 2027",
   TITLE: ["Ergonomics from", "one camera"],
   SUBTITLE: "Intelligent computer vision-based system for ergonomic assessment and early fatigue detection in industrial operators.",
   SUMMARY:

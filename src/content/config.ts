@@ -17,7 +17,7 @@ const work = defineCollection({
 // The folder decides the section; see CATEGORIES in src/consts.ts.
 const projects = defineCollection({
   type: "content",
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
@@ -33,6 +33,10 @@ const projects = defineCollection({
     paperURL: z.string().optional(),
     // Reports, slides or posters, served from public/docs/. e.g. { label: "Report", href: "/docs/x/report.pdf", note: "PDF, 2 pages" }
     documents: z.array(z.object({ label: z.string(), href: z.string(), note: z.string().optional() })).default([]),
+    // Picture under the title on the project page: an image next to index.md, or one of the site's illustrations.
+    cover: image().optional(),
+    coverAlt: z.string().optional(),
+    figure: z.enum(["pose", "ergo", "inspection", "nodule", "agents"]).optional(),
     // Optional big number on the card, e.g. { value: "98.7%", label: "defect recall" }. Real numbers only.
     metric: z.object({ value: z.string(), label: z.string() }).optional(),
     // Optional organisation tile, e.g. { short: "BBE", name: "BBE Engineering", color: "#0f4c81" }.

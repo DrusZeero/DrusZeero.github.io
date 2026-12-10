@@ -2,7 +2,12 @@
 import { type CollectionEntry } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Icon from "@components/Icon.astro";
-import CoverArt from "@components/CoverArt.astro";
+import { Image } from "astro:assets";
+import PoseFigure from "@components/PoseFigure.astro";
+import ErgoFigure from "@components/ErgoFigure.astro";
+import InspectionFigure from "@components/InspectionFigure.astro";
+import NoduleFigure from "@components/NoduleFigure.astro";
+import AgentsFigure from "@components/AgentsFigure.astro";
 import { getProjects, categoryOf, STATUS_LABEL } from "@lib/projects";
 
 export async function getStaticPaths() {
@@ -28,21 +33,31 @@ const date = d.period ?? String(d.date.getFullYear());
   <section class="section" style="padding-top:28px">
     <div class="wrap">
       <a class="crumb" href={`/${cat.SLUG}`}><Icon name="arrowLeft" size={16} /> {cat.TITLE}</a>
-      <div class="cover">
-        <CoverArt seed={project.slug} hue={cat.HUE} icon={cat.ICON} />
-        <div class="cover-text">
-          {d.featured && <span class="pill"><Icon name="star" size={12} /> Featured</span>}
-          <h1>{d.title}</h1>
+      <header class="case-head">
+        <div class="case-meta">
+          <span class="pill cat-tag" style={`--cat-h:${cat.HUE}`}><span class="cat-dot" aria-hidden="true"></span>{cat.NAV}</span>
+          {d.org && <span class="pill ghost">{d.org.name}</span>}
+          <span class="pill ghost">{date}</span>
+          <span class={d.status === "ongoing" ? "pill mark" : "pill ghost"}>{d.status === "ongoing" && <span class="live-dot" aria-hidden="true"></span>}{status}</span>
+          {d.featured && <span class="pill ghost"><Icon name="star" size={12} /> Featured</span>}
         </div>
-      </div>
-      <div class="case-meta">
-        {d.org && <span class="org-tile" style={`background:${d.org.color};height:30px;min-width:30px;font-size:12px;border-radius:8px`}>{d.org.short}</span>}
-        {d.org && <span class="pill ghost">{d.org.name}</span>}
-        <span class="pill">{cat.NAV}</span>
-        <span class="pill ghost">{date}</span>
-        <span class={d.status === "ongoing" ? "pill mark" : "pill ghost"}>{status}</span>
-      </div>
-      <p class="lead" style="margin:6px 0 0">{d.description}</p>
+        <h1 class="display case-title">{d.title}</h1>
+        <p class="lead case-lead">{d.description}</p>
+      </header>
+      {d.cover && (
+        <figure class="case-cover"><Image src={d.cover} alt={d.coverAlt ?? ""} widths={[640, 1100, 1600]} sizes="(max-width: 1200px) 100vw, 1120px" /></figure>
+      )}
+      {!d.cover && d.figure && (
+        <figure class:list={["case-cover case-cover-fig", { "fig-wide": d.figure === "ergo" }]} aria-hidden="true">
+          <div>
+            {d.figure === "pose" && <PoseFigure />}
+            {d.figure === "ergo" && <ErgoFigure />}
+            {d.figure === "inspection" && <InspectionFigure />}
+            {d.figure === "nodule" && <NoduleFigure />}
+            {d.figure === "agents" && <AgentsFigure />}
+          </div>
+        </figure>
+      )}
       <div class="case-grid">
         <article class="prose prose-case">
           <Content />
